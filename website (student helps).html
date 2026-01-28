@@ -1,0 +1,4340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hepls | All-in-One Platform for Students</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    
+    <!-- Internal CSS -->
+    <style>
+        :root {
+            --primary-blue: #2c3e50;
+            --secondary-blue: #3498db;
+            --light-blue: #ecf0f1;
+            --dark-blue: #1a252f;
+            
+            --theme-blue: #3498db;
+            --theme-green: #27ae60;
+            --theme-purple: #9b59b6;
+            --theme-red: #e74c3c;
+            --theme-orange: #e67e22;
+            --theme-teal: #1abc9c;
+            
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            color: var(--primary-blue);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(52, 152, 219, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(155, 89, 182, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .logo .tagline {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            color: var(--light-blue);
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item.active {
+            background: var(--theme-red);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .recent-tools {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .recent-tools h3 {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #recent-tools-list {
+            font-size: 0.85rem;
+        }
+
+        .recent-tool {
+            padding: 8px 10px;
+            margin: 3px 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .recent-tool:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .tool-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tool-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Styles */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .quick-access {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quick-access h3 {
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .quick-btn {
+            padding: 20px;
+            background: var(--light-blue);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: var(--secondary-blue);
+            color: white;
+        }
+
+        .quick-btn i {
+            font-size: 2rem;
+        }
+
+        .categories {
+            margin-bottom: 40px;
+        }
+
+        .categories h3 {
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .category-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Theme Colors for Cards */
+        .blue-theme {
+            background: linear-gradient(135deg, var(--theme-blue), #2980b9);
+        }
+        .green-theme {
+            background: linear-gradient(135deg, var(--theme-green), #229954);
+        }
+        .purple-theme {
+            background: linear-gradient(135deg, var(--theme-purple), #8e44ad);
+        }
+        .red-theme {
+            background: linear-gradient(135deg, var(--theme-red), #c0392b);
+        }
+        .orange-theme {
+            background: linear-gradient(135deg, var(--theme-orange), #d35400);
+        }
+        .teal-theme {
+            background: linear-gradient(135deg, var(--theme-teal), #16a085);
+        }
+
+        /* Tool Header Styles */
+        .tool-header {
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tool-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* Tool Container */
+        .tool-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .tool-tabs {
+            display: flex;
+            background: var(--light-blue);
+            overflow-x: auto;
+        }
+
+        .tool-tab {
+            padding: 15px 25px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tool-tab:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .tool-tab.active {
+            border-bottom-color: currentColor;
+            font-weight: 600;
+        }
+
+        .tool-content {
+            padding: 30px;
+        }
+
+        .subtool {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .subtool.active {
+            display: block;
+        }
+
+        /* Common Tool Styles */
+        .tool-section h3 {
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Notes Manager */
+        .notes-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .notes-input input,
+        .notes-input textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid var(--light-blue);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .notes-input input:focus,
+        .notes-input textarea:focus {
+            outline: none;
+            border-color: var(--theme-blue);
+        }
+
+        .notes-input textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .notes-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .notes-list {
+            border-left: 3px solid var(--theme-blue);
+            padding-left: 20px;
+        }
+
+        #notes-display {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .note-item {
+            background: var(--light-blue);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--theme-blue);
+        }
+
+        .note-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-blue);
+        }
+
+        .note-content {
+            font-size: 0.9rem;
+            color: var(--dark-blue);
+        }
+
+        .note-date {
+            font-size: 0.8rem;
+            color: var(--theme-teal);
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        /* Calculator Styles */
+        .calculator {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--light-blue);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .calc-display input {
+            width: 100%;
+            padding: 20px;
+            font-size: 2rem;
+            text-align: right;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            padding: 20px;
+            font-size: 1.2rem;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calc-btn:hover {
+            background: var(--secondary-blue);
+            color: white;
+        }
+
+        .calc-btn.operator {
+            background: var(--theme-green);
+            color: white;
+        }
+
+        .calc-btn.equals {
+            background: var(--theme-red);
+            color: white;
+            grid-column: span 2;
+        }
+
+        /* Percentage Calculator */
+        .percentage-calc {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calc-input-group {
+            background: var(--light-blue);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .calc-input-group input {
+            width: 100px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+
+        /* GPA Calculator */
+        .gpa-calculator {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .subject-entry {
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .subject-entry input,
+        .subject-entry select {
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .subjects-list table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .subjects-list th,
+        .subjects-list td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-blue);
+        }
+
+        .subjects-list th {
+            background: var(--theme-green);
+            color: white;
+        }
+
+        .gpa-result {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .result-box {
+            background: var(--light-blue);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        #gpa-value {
+            font-size: 2rem;
+            color: var(--theme-green);
+            font-weight: bold;
+        }
+
+        /* Unit Converter */
+        .unit-converter {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .converter-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .converter-input, .converter-output {
+            flex: 1;
+        }
+
+        .converter-input input,
+        .converter-output input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .converter-input select,
+        .converter-output select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+        }
+
+        /* Translator */
+        .translator {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .language-selector select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .translation-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-box textarea,
+        .output-box textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid var(--light-blue);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+        }
+
+        .output-box textarea {
+            background: #f8f9fa;
+        }
+
+        /* Speech to Text */
+        .speech-to-text {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .speech-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .speech-output textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid var(--light-blue);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        .speech-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Text to Speech */
+        .text-to-speech {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tts-input textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid var(--light-blue);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        .tts-controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .tts-controls select {
+            padding: 10px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+        }
+
+        .tts-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Pomodoro Timer */
+        .pomodoro-timer {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .timer-display {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+        }
+
+        .time-circle {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .time-text {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--theme-red);
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* To-Do List */
+        .todo-list {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .todo-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .todo-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+        }
+
+        .todo-items {
+            margin-top: 20px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--light-blue);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid var(--theme-red);
+        }
+
+        .todo-item.completed {
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+
+        .todo-item input[type="checkbox"] {
+            margin-right: 15px;
+        }
+
+        .todo-text {
+            flex: 1;
+        }
+
+        /* Typing Test */
+        .typing-test {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .typing-text {
+            background: var(--light-blue);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .typing-input textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 20px;
+            border: 2px solid var(--light-blue);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        .typing-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* PDF Merge Tool */
+        .pdf-merge {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--theme-teal);
+            border-radius: 15px;
+            padding: 50px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(26, 188, 156, 0.05);
+            transition: var(--transition);
+        }
+
+        .upload-area:hover {
+            background: rgba(26, 188, 156, 0.1);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--theme-teal);
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            margin: 10px 0;
+            color: var(--primary-blue);
+        }
+
+        /* QR Code Generator */
+        .qr-generator {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .qr-input textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid var(--light-blue);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        .qr-output {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        #qr-code {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Currency Converter */
+        .currency-converter {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .converter-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .converter-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+        }
+
+        .converter-input select {
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+        }
+
+        /* Link Shortener */
+        .link-shortener {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .link-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .link-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+        }
+
+        /* Button Styles */
+        .btn-blue, .btn-green, .btn-purple, .btn-red, .btn-orange, .btn-teal {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .btn-blue { background: var(--theme-blue); }
+        .btn-green { background: var(--theme-green); }
+        .btn-purple { background: var(--theme-purple); }
+        .btn-red { background: var(--theme-red); }
+        .btn-orange { background: var(--theme-orange); }
+        .btn-teal { background: var(--theme-teal); }
+
+        .btn-blue:hover { background: #2980b9; }
+        .btn-green:hover { background: #229954; }
+        .btn-purple:hover { background: #8e44ad; }
+        .btn-red:hover { background: #c0392b; }
+        .btn-orange:hover { background: #d35400; }
+        .btn-teal:hover { background: #16a085; }
+
+        /* Form Controls */
+        input, select, textarea {
+            font-family: 'Poppins', sans-serif;
+            padding: 12px;
+            border: 2px solid var(--light-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: currentColor;
+        }
+
+        /* Footer */
+        .dashboard-footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: var(--theme-teal);
+            border-top: 2px solid var(--light-blue);
+        }
+
+        .dashboard-footer p:first-child {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            
+            .nav-menu {
+                display: flex;
+                overflow-x: auto;
+                margin-bottom: 15px;
+            }
+            
+            .nav-item {
+                white-space: nowrap;
+            }
+            
+            .recent-tools {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .category-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-container,
+            .translation-boxes {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .subject-entry {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .tool-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tool-tab {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quick-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-display {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .time-text {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Active Tool Indicator */
+        .tool-section.active .tool-container {
+            border: 3px solid;
+            border-radius: 15px;
+            border-color: inherit;
+        }
+
+        /* Delete Buttons */
+        .delete-btn, .delete-note {
+            background: none;
+            border: none;
+            color: var(--theme-red);
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-left: 10px;
+        }
+
+        /* Checkbox Styling */
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-blue);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-blue);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-blue);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #27ae60;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .notification.error {
+            background: #e74c3c;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .notification button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1><i class="fas fa-graduation-cap"></i> Student Hepls</h1>
+                <p class="tagline">All-in-One Platform for Students</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-tool="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </li>
+                <li class="nav-item" data-tool="study-tools">
+                    <i class="fas fa-book"></i> Study Tools
+                </li>
+                <li class="nav-item" data-tool="calculators">
+                    <i class="fas fa-calculator"></i> Calculators
+                </li>
+                <li class="nav-item" data-tool="language-tools">
+                    <i class="fas fa-language"></i> Language Tools
+                </li>
+                <li class="nav-item" data-tool="focus-tools">
+                    <i class="fas fa-clock"></i> Focus & Productivity
+                </li>
+                <li class="nav-item" data-tool="practice-zone">
+                    <i class="fas fa-keyboard"></i> Practice Zone
+                </li>
+                <li class="nav-item" data-tool="utilities">
+                    <i class="fas fa-tools"></i> Utilities
+                </li>
+            </ul>
+            
+            <div class="recent-tools">
+                <h3><i class="fas fa-history"></i> Recently Used</h3>
+                <div id="recent-tools-list">
+                    <div class="recent-tool">Dashboard</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="tool-section active">
+                <header class="dashboard-header">
+                    <h2>Welcome to Student Hepls</h2>
+                    <p class="description">Your complete solution for study, productivity, and daily utilities in one platform.</p>
+                </header>
+
+                <div class="quick-access">
+                    <h3><i class="fas fa-bolt"></i> Quick Access</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-tool="calculators" data-subtool="normal-calc">
+                            <i class="fas fa-calculator"></i> Calculator
+                        </button>
+                        <button class="quick-btn" data-tool="study-tools" data-subtool="notes">
+                            <i class="fas fa-sticky-note"></i> Notes
+                        </button>
+                        <button class="quick-btn" data-tool="practice-zone" data-subtool="typing-test">
+                            <i class="fas fa-keyboard"></i> Typing Test
+                        </button>
+                        <button class="quick-btn" data-tool="language-tools" data-subtool="translator">
+                            <i class="fas fa-exchange-alt"></i> Translator
+                        </button>
+                    </div>
+                </div>
+
+                <div class="categories">
+                    <h3><i class="fas fa-th-large"></i> Tool Categories</h3>
+                    <div class="category-cards">
+                        <div class="category-card blue-theme" data-tool="study-tools">
+                            <div class="card-icon"><i class="fas fa-book"></i></div>
+                            <h4>Study Tools</h4>
+                            <p>Notes, Formulas, Questions, Checklist</p>
+                        </div>
+                        <div class="category-card green-theme" data-tool="calculators">
+                            <div class="card-icon"><i class="fas fa-calculator"></i></div>
+                            <h4>Calculators</h4>
+                            <p>Normal, GPA, Percentage, Converter</p>
+                        </div>
+                        <div class="category-card purple-theme" data-tool="language-tools">
+                            <div class="card-icon"><i class="fas fa-language"></i></div>
+                            <h4>Language Tools</h4>
+                            <p>Translator, Speech, Text to Speech</p>
+                        </div>
+                        <div class="category-card red-theme" data-tool="focus-tools">
+                            <div class="card-icon"><i class="fas fa-clock"></i></div>
+                            <h4>Focus & Productivity</h4>
+                            <p>Pomodoro, To-Do List, Planner</p>
+                        </div>
+                        <div class="category-card orange-theme" data-tool="practice-zone">
+                            <div class="card-icon"><i class="fas fa-keyboard"></i></div>
+                            <h4>Practice Zone</h4>
+                            <p>Typing Test, MCQ Practice</p>
+                        </div>
+                        <div class="category-card teal-theme" data-tool="utilities">
+                            <div class="card-icon"><i class="fas fa-tools"></i></div>
+                            <h4>Utilities</h4>
+                            <p>PDF Merge, QR Code, Currency</p>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="dashboard-footer">
+                    <p>© 2024 Student Hepls | All-in-One Student Platform</p>
+                    <p>Designed to help students study better without visiting multiple websites</p>
+                </footer>
+            </section>
+
+            <!-- Study Tools -->
+            <section id="study-tools" class="tool-section">
+                <div class="tool-header blue-theme">
+                    <h2><i class="fas fa-book"></i> Study Tools</h2>
+                    <p>Tools to help you study effectively and organize your learning</p>
+                </div>
+                
+                <div class="tool-container">
+                    <div class="tool-tabs">
+                        <button class="tool-tab active" data-subtool="notes">Notes Manager</button>
+                        <button class="tool-tab" data-subtool="formula"><li>Formula</button>
+                        <button class="tool-tab" data-subtool="questions">Important Questions</button>
+                        <button class="tool-tab" data-subtool="checklist">Revision Checklist</button>
+                    </div>
+                    
+                    <div class="tool-content">
+                        <div id="notes" class="subtool active">
+                            <h3><i class="fas fa-sticky-note"></i> Notes Manager</h3>
+                            <div class="notes-container">
+                                <div class="notes-input">
+                                    <input type="text" id="note-title" placeholder="Note Title">
+                                    <textarea id="note-content" placeholder="Write your note here..."></textarea>
+                                    <div class="notes-actions">
+                                        <button id="save-note" class="btn-blue"><i class="fas fa-save"></i> Save Note</button>
+                                        <button id="clear-notes" class="btn-red"><i class="fas fa-trash"></i> Clear All</button>
+                                    </div>
+                                </div>
+                                <div class="notes-list">
+                                    <h4>Saved Notes</h4>
+                                    <div id="notes-display"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="formula" class="subtool">
+                            <h3><i class="fas fa-square-root-alt"></i> <li>Formula</h3>
+                            <div class="formula-container">
+                                <div class="formula-category">
+                                    <h4>Mathematics</h4>
+                                    <ul>
+                                        <li>Pythagoras Theorem: a² + b² = c²</li>
+                                        <li>Quadratic Formula: x = [-b ± √(b² - 4ac)] / 2a</li>
+                                        <li>Area of Circle: A = πr²</li>
+                                        <li>Volume of Sphere: V = (4/3)πr³</li>
+<li><li>1: Linear Equation: ax + b = 0
+<li>2: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>3: Identity: (a + b)² = a² + 2ab + b²
+<li>4: Identity: (a − b)² = a² − 2ab + b²
+<li>5: Identity: a² − b² = (a − b)(a + b)
+<li>6: Area of Circle: A = πr²
+<li>7: Circumference of Circle: C = 2πr
+<li>8: Area of Triangle: A = ½bh
+<li>9: Pythagoras Theorem: a² + b² = c²
+<li>10: Area of Rectangle: A = lb
+<li>11: Volume of Cube: V = a³
+<li>12: Surface Area of Cube: SA = 6a²
+<li>13: Volume of Cylinder: V = πr²h
+<li>14: Volume of Sphere: V = (4/3)πr³
+<li>15: Surface Area of Sphere: SA = 4πr²
+<li>16: sin²θ + cos²θ = 1
+<li>17: tanθ = sinθ / cosθ
+<li>18: sinθ = 1 / cosecθ
+<li>19: cosθ = 1 / secθ
+<li>20: 1 + tan²θ = sec²θ
+<li>21: Mean = (Sum of observations) / n
+<li>22: Median Position = (n + 1) / 2
+<li>23: Mode = Most frequent value
+<li>24: Range = Max − Min
+<li>25: Variance = Σ(x − x̄)² / n
+<li>26: Linear Equation: ax + b = 0
+<li>27: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>28: Identity: (a + b)² = a² + 2ab + b²
+<li>29: Identity: (a − b)² = a² − 2ab + b²
+<li>30: Identity: a² − b² = (a − b)(a + b)
+<li>31: Area of Circle: A = πr²
+<li>32: Circumference of Circle: C = 2πr
+<li>33: Area of Triangle: A = ½bh
+<li>34: Pythagoras Theorem: a² + b² = c²
+<li>35: Area of Rectangle: A = lb
+<li>36: Volume of Cube: V = a³
+<li>37: Surface Area of Cube: SA = 6a²
+<li>38: Volume of Cylinder: V = πr²h
+<li>39: Volume of Sphere: V = (4/3)πr³
+<li>40: Surface Area of Sphere: SA = 4πr²
+<li>41: sin²θ + cos²θ = 1
+<li>42: tanθ = sinθ / cosθ
+<li>43: sinθ = 1 / cosecθ
+<li>44: cosθ = 1 / secθ
+<li>45: 1 + tan²θ = sec²θ
+<li>46: Mean = (Sum of observations) / n
+<li>47: Median Position = (n + 1) / 2
+<li>48: Mode = Most frequent value
+<li>49: Range = Max − Min
+<li>50: Variance = Σ(x − x̄)² / n
+<li>51: Linear Equation: ax + b = 0
+<li>52: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>53: Identity: (a + b)² = a² + 2ab + b²
+<li>54: Identity: (a − b)² = a² − 2ab + b²
+<li>55: Identity: a² − b² = (a − b)(a + b)
+<li>56: Area of Circle: A = πr²
+<li>57: Circumference of Circle: C = 2πr
+<li>58: Area of Triangle: A = ½bh
+<li>59: Pythagoras Theorem: a² + b² = c²
+<li>60: Area of Rectangle: A = lb
+<li>61: Volume of Cube: V = a³
+<li>62: Surface Area of Cube: SA = 6a²
+<li>63: Volume of Cylinder: V = πr²h
+<li>64: Volume of Sphere: V = (4/3)πr³
+<li>65: Surface Area of Sphere: SA = 4πr²
+<li>66: sin²θ + cos²θ = 1
+<li>67: tanθ = sinθ / cosθ
+<li>68: sinθ = 1 / cosecθ
+<li>69: cosθ = 1 / secθ
+<li>70: 1 + tan²θ = sec²θ
+<li>71: Mean = (Sum of observations) / n
+<li>72: Median Position = (n + 1) / 2
+<li>73: Mode = Most frequent value
+<li>74: Range = Max − Min
+<li>75: Variance = Σ(x − x̄)² / n
+<li>76: Linear Equation: ax + b = 0
+<li>77: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>78: Identity: (a + b)² = a² + 2ab + b²
+<li>79: Identity: (a − b)² = a² − 2ab + b²
+<li>80: Identity: a² − b² = (a − b)(a + b)
+<li>81: Area of Circle: A = πr²
+<li>82: Circumference of Circle: C = 2πr
+<li>83: Area of Triangle: A = ½bh
+<li>84: Pythagoras Theorem: a² + b² = c²
+<li>85: Area of Rectangle: A = lb
+<li>86: Volume of Cube: V = a³
+<li>87: Surface Area of Cube: SA = 6a²
+<li>88: Volume of Cylinder: V = πr²h
+<li>89: Volume of Sphere: V = (4/3)πr³
+<li>90: Surface Area of Sphere: SA = 4πr²
+<li>91: sin²θ + cos²θ = 1
+<li>92: tanθ = sinθ / cosθ
+<li>93: sinθ = 1 / cosecθ
+<li>94: cosθ = 1 / secθ
+<li>95: 1 + tan²θ = sec²θ
+<li>96: Mean = (Sum of observations) / n
+<li>97: Median Position = (n + 1) / 2
+<li>98: Mode = Most frequent value
+<li>99: Range = Max − Min
+<li>100: Variance = Σ(x − x̄)² / n
+<li>101: Linear Equation: ax + b = 0
+<li>102: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>103: Identity: (a + b)² = a² + 2ab + b²
+<li>104: Identity: (a − b)² = a² − 2ab + b²
+<li>105: Identity: a² − b² = (a − b)(a + b)
+<li>106: Area of Circle: A = πr²
+<li>107: Circumference of Circle: C = 2πr
+<li>108: Area of Triangle: A = ½bh
+<li>109: Pythagoras Theorem: a² + b² = c²
+<li>110: Area of Rectangle: A = lb
+<li>111: Volume of Cube: V = a³
+<li>112: Surface Area of Cube: SA = 6a²
+<li>113: Volume of Cylinder: V = πr²h
+<li>114: Volume of Sphere: V = (4/3)πr³
+<li>115: Surface Area of Sphere: SA = 4πr²
+<li>116: sin²θ + cos²θ = 1
+<li>117: tanθ = sinθ / cosθ
+<li>118: sinθ = 1 / cosecθ
+<li>119: cosθ = 1 / secθ
+<li>120: 1 + tan²θ = sec²θ
+<li>121: Mean = (Sum of observations) / n
+<li>122: Median Position = (n + 1) / 2
+<li>123: Mode = Most frequent value
+<li>124: Range = Max − Min
+<li>125: Variance = Σ(x − x̄)² / n
+<li>126: Linear Equation: ax + b = 0
+<li>127: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>128: Identity: (a + b)² = a² + 2ab + b²
+<li>129: Identity: (a − b)² = a² − 2ab + b²
+<li>130: Identity: a² − b² = (a − b)(a + b)
+<li>131: Area of Circle: A = πr²
+<li>132: Circumference of Circle: C = 2πr
+<li>133: Area of Triangle: A = ½bh
+<li>134: Pythagoras Theorem: a² + b² = c²
+<li>135: Area of Rectangle: A = lb
+<li>136: Volume of Cube: V = a³
+<li>137: Surface Area of Cube: SA = 6a²
+<li>138: Volume of Cylinder: V = πr²h
+<li>139: Volume of Sphere: V = (4/3)πr³
+<li>140: Surface Area of Sphere: SA = 4πr²
+<li>141: sin²θ + cos²θ = 1
+<li>142: tanθ = sinθ / cosθ
+<li>143: sinθ = 1 / cosecθ
+<li>144: cosθ = 1 / secθ
+<li>145: 1 + tan²θ = sec²θ
+<li>146: Mean = (Sum of observations) / n
+<li>147: Median Position = (n + 1) / 2
+<li>148: Mode = Most frequent value
+<li>149: Range = Max − Min
+<li>150: Variance = Σ(x − x̄)² / n
+<li>151: Linear Equation: ax + b = 0
+<li>152: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>153: Identity: (a + b)² = a² + 2ab + b²
+<li>154: Identity: (a − b)² = a² − 2ab + b²
+<li>155: Identity: a² − b² = (a − b)(a + b)
+<li>156: Area of Circle: A = πr²
+<li>157: Circumference of Circle: C = 2πr
+<li>158: Area of Triangle: A = ½bh
+<li>159: Pythagoras Theorem: a² + b² = c²
+<li>160: Area of Rectangle: A = lb
+<li>161: Volume of Cube: V = a³
+<li>162: Surface Area of Cube: SA = 6a²
+<li>163: Volume of Cylinder: V = πr²h
+<li>164: Volume of Sphere: V = (4/3)πr³
+<li>165: Surface Area of Sphere: SA = 4πr²
+<li>166: sin²θ + cos²θ = 1
+<li>167: tanθ = sinθ / cosθ
+<li>168: sinθ = 1 / cosecθ
+<li>169: cosθ = 1 / secθ
+<li>170: 1 + tan²θ = sec²θ
+<li>171: Mean = (Sum of observations) / n
+<li>172: Median Position = (n + 1) / 2
+<li>173: Mode = Most frequent value
+<li>174: Range = Max − Min
+<li>175: Variance = Σ(x − x̄)² / n
+<li>176: Linear Equation: ax + b = 0
+<li>177: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>178: Identity: (a + b)² = a² + 2ab + b²
+<li>179: Identity: (a − b)² = a² − 2ab + b²
+<li>180: Identity: a² − b² = (a − b)(a + b)
+<li>181: Area of Circle: A = πr²
+<li>182: Circumference of Circle: C = 2πr
+<li>183: Area of Triangle: A = ½bh
+<li>184: Pythagoras Theorem: a² + b² = c²
+<li>185: Area of Rectangle: A = lb
+<li>186: Volume of Cube: V = a³
+<li>187: Surface Area of Cube: SA = 6a²
+<li>188: Volume of Cylinder: V = πr²h
+<li>189: Volume of Sphere: V = (4/3)πr³
+<li>190: Surface Area of Sphere: SA = 4πr²
+<li>191: sin²θ + cos²θ = 1
+<li>192: tanθ = sinθ / cosθ
+<li>193: sinθ = 1 / cosecθ
+<li>194: cosθ = 1 / secθ
+<li>195: 1 + tan²θ = sec²θ
+<li>196: Mean = (Sum of observations) / n
+<li>197: Median Position = (n + 1) / 2
+<li>198: Mode = Most frequent value
+<li>199: Range = Max − Min
+<li>200: Variance = Σ(x − x̄)² / n
+<li>201: Linear Equation: ax + b = 0
+<li>202: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>203: Identity: (a + b)² = a² + 2ab + b²
+<li>204: Identity: (a − b)² = a² − 2ab + b²
+<li>205: Identity: a² − b² = (a − b)(a + b)
+<li>206: Area of Circle: A = πr²
+<li>207: Circumference of Circle: C = 2πr
+<li>208: Area of Triangle: A = ½bh
+<li>209: Pythagoras Theorem: a² + b² = c²
+<li>210: Area of Rectangle: A = lb
+<li>211: Volume of Cube: V = a³
+<li>212: Surface Area of Cube: SA = 6a²
+<li>213: Volume of Cylinder: V = πr²h
+<li>214: Volume of Sphere: V = (4/3)πr³
+<li>215: Surface Area of Sphere: SA = 4πr²
+<li>216: sin²θ + cos²θ = 1
+<li>217: tanθ = sinθ / cosθ
+<li>218: sinθ = 1 / cosecθ
+<li>219: cosθ = 1 / secθ
+<li>220: 1 + tan²θ = sec²θ
+<li>221: Mean = (Sum of observations) / n
+<li>222: Median Position = (n + 1) / 2
+<li>223: Mode = Most frequent value
+<li>224: Range = Max − Min
+<li>225: Variance = Σ(x − x̄)² / n
+<li>226: Linear Equation: ax + b = 0
+<li>227: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>228: Identity: (a + b)² = a² + 2ab + b²
+<li>229: Identity: (a − b)² = a² − 2ab + b²
+<li>230: Identity: a² − b² = (a − b)(a + b)
+<li>231: Area of Circle: A = πr²
+<li>232: Circumference of Circle: C = 2πr
+<li>233: Area of Triangle: A = ½bh
+<li>234: Pythagoras Theorem: a² + b² = c²
+<li>235: Area of Rectangle: A = lb
+<li>236: Volume of Cube: V = a³
+<li>237: Surface Area of Cube: SA = 6a²
+<li>238: Volume of Cylinder: V = πr²h
+<li>239: Volume of Sphere: V = (4/3)πr³
+<li>240: Surface Area of Sphere: SA = 4πr²
+<li>241: sin²θ + cos²θ = 1
+<li>242: tanθ = sinθ / cosθ
+<li>243: sinθ = 1 / cosecθ
+<li>244: cosθ = 1 / secθ
+<li>245: 1 + tan²θ = sec²θ
+<li>246: Mean = (Sum of observations) / n
+<li>247: Median Position = (n + 1) / 2
+<li>248: Mode = Most frequent value
+<li>249: Range = Max − Min
+<li>250: Variance = Σ(x − x̄)² / n
+<li>251: Linear Equation: ax + b = 0
+<li>252: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>253: Identity: (a + b)² = a² + 2ab + b²
+<li>254: Identity: (a − b)² = a² − 2ab + b²
+<li>255: Identity: a² − b² = (a − b)(a + b)
+<li>256: Area of Circle: A = πr²
+<li>257: Circumference of Circle: C = 2πr
+<li>258: Area of Triangle: A = ½bh
+<li>259: Pythagoras Theorem: a² + b² = c²
+<li>260: Area of Rectangle: A = lb
+<li>261: Volume of Cube: V = a³
+<li>262: Surface Area of Cube: SA = 6a²
+<li>263: Volume of Cylinder: V = πr²h
+<li>264: Volume of Sphere: V = (4/3)πr³
+<li>265: Surface Area of Sphere: SA = 4πr²
+<li>266: sin²θ + cos²θ = 1
+<li>267: tanθ = sinθ / cosθ
+<li>268: sinθ = 1 / cosecθ
+<li>269: cosθ = 1 / secθ
+<li>270: 1 + tan²θ = sec²θ
+<li>271: Mean = (Sum of observations) / n
+<li>272: Median Position = (n + 1) / 2
+<li>273: Mode = Most frequent value
+<li>274: Range = Max − Min
+<li>275: Variance = Σ(x − x̄)² / n
+<li>276: Linear Equation: ax + b = 0
+<li>277: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>278: Identity: (a + b)² = a² + 2ab + b²
+<li>279: Identity: (a − b)² = a² − 2ab + b²
+<li>280: Identity: a² − b² = (a − b)(a + b)
+<li>281: Area of Circle: A = πr²
+<li>282: Circumference of Circle: C = 2πr
+<li>283: Area of Triangle: A = ½bh
+<li>284: Pythagoras Theorem: a² + b² = c²
+<li>285: Area of Rectangle: A = lb
+<li>286: Volume of Cube: V = a³
+<li>287: Surface Area of Cube: SA = 6a²
+<li>288: Volume of Cylinder: V = πr²h
+<li>289: Volume of Sphere: V = (4/3)πr³
+<li>290: Surface Area of Sphere: SA = 4πr²
+<li>291: sin²θ + cos²θ = 1
+<li>292: tanθ = sinθ / cosθ
+<li>293: sinθ = 1 / cosecθ
+<li>294: cosθ = 1 / secθ
+<li>295: 1 + tan²θ = sec²θ
+<li>296: Mean = (Sum of observations) / n
+<li>297: Median Position = (n + 1) / 2
+<li>298: Mode = Most frequent value
+<li>299: Range = Max − Min
+<li>300: Variance = Σ(x − x̄)² / n
+<li>301: Linear Equation: ax + b = 0
+<li>302: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>303: Identity: (a + b)² = a² + 2ab + b²
+<li>304: Identity: (a − b)² = a² − 2ab + b²
+<li>305: Identity: a² − b² = (a − b)(a + b)
+<li>306: Area of Circle: A = πr²
+<li>307: Circumference of Circle: C = 2πr
+<li>308: Area of Triangle: A = ½bh
+<li>309: Pythagoras Theorem: a² + b² = c²
+<li>310: Area of Rectangle: A = lb
+<li>311: Volume of Cube: V = a³
+<li>312: Surface Area of Cube: SA = 6a²
+<li>313: Volume of Cylinder: V = πr²h
+<li>314: Volume of Sphere: V = (4/3)πr³
+<li>315: Surface Area of Sphere: SA = 4πr²
+<li>316: sin²θ + cos²θ = 1
+<li>317: tanθ = sinθ / cosθ
+<li>318: sinθ = 1 / cosecθ
+<li>319: cosθ = 1 / secθ
+<li>320: 1 + tan²θ = sec²θ
+<li>321: Mean = (Sum of observations) / n
+<li>322: Median Position = (n + 1) / 2
+<li>323: Mode = Most frequent value
+<li>324: Range = Max − Min
+<li>325: Variance = Σ(x − x̄)² / n
+<li>326: Linear Equation: ax + b = 0
+<li>327: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>328: Identity: (a + b)² = a² + 2ab + b²
+<li>329: Identity: (a − b)² = a² − 2ab + b²
+<li>330: Identity: a² − b² = (a − b)(a + b)
+<li>331: Area of Circle: A = πr²
+<li>332: Circumference of Circle: C = 2πr
+<li>333: Area of Triangle: A = ½bh
+<li>334: Pythagoras Theorem: a² + b² = c²
+<li>335: Area of Rectangle: A = lb
+<li>336: Volume of Cube: V = a³
+<li>337: Surface Area of Cube: SA = 6a²
+<li>338: Volume of Cylinder: V = πr²h
+<li>339: Volume of Sphere: V = (4/3)πr³
+<li>340: Surface Area of Sphere: SA = 4πr²
+<li>341: sin²θ + cos²θ = 1
+<li>342: tanθ = sinθ / cosθ
+<li>343: sinθ = 1 / cosecθ
+<li>344: cosθ = 1 / secθ
+<li>345: 1 + tan²θ = sec²θ
+<li>346: Mean = (Sum of observations) / n
+<li>347: Median Position = (n + 1) / 2
+<li>348: Mode = Most frequent value
+<li>349: Range = Max − Min
+<li>350: Variance = Σ(x − x̄)² / n
+<li>351: Linear Equation: ax + b = 0
+<li>352: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>353: Identity: (a + b)² = a² + 2ab + b²
+<li>354: Identity: (a − b)² = a² − 2ab + b²
+<li>355: Identity: a² − b² = (a − b)(a + b)
+<li>356: Area of Circle: A = πr²
+<li>357: Circumference of Circle: C = 2πr
+<li>358: Area of Triangle: A = ½bh
+<li>359: Pythagoras Theorem: a² + b² = c²
+<li>360: Area of Rectangle: A = lb
+<li>361: Volume of Cube: V = a³
+<li>362: Surface Area of Cube: SA = 6a²
+<li>363: Volume of Cylinder: V = πr²h
+<li>364: Volume of Sphere: V = (4/3)πr³
+<li>365: Surface Area of Sphere: SA = 4πr²
+<li>366: sin²θ + cos²θ = 1
+<li>367: tanθ = sinθ / cosθ
+<li>368: sinθ = 1 / cosecθ
+<li>369: cosθ = 1 / secθ
+<li>370: 1 + tan²θ = sec²θ
+<li>371: Mean = (Sum of observations) / n
+<li>372: Median Position = (n + 1) / 2
+<li>373: Mode = Most frequent value
+<li>374: Range = Max − Min
+<li>375: Variance = Σ(x − x̄)² / n
+<li>376: Linear Equation: ax + b = 0
+<li>377: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>378: Identity: (a + b)² = a² + 2ab + b²
+<li>379: Identity: (a − b)² = a² − 2ab + b²
+<li>380: Identity: a² − b² = (a − b)(a + b)
+<li>381: Area of Circle: A = πr²
+<li>382: Circumference of Circle: C = 2πr
+<li>383: Area of Triangle: A = ½bh
+<li>384: Pythagoras Theorem: a² + b² = c²
+<li>385: Area of Rectangle: A = lb
+<li>386: Volume of Cube: V = a³
+<li>387: Surface Area of Cube: SA = 6a²
+<li>388: Volume of Cylinder: V = πr²h
+<li>389: Volume of Sphere: V = (4/3)πr³
+<li>390: Surface Area of Sphere: SA = 4πr²
+<li>391: sin²θ + cos²θ = 1
+<li>392: tanθ = sinθ / cosθ
+<li>393: sinθ = 1 / cosecθ
+<li>394: cosθ = 1 / secθ
+<li>395: 1 + tan²θ = sec²θ
+<li>396: Mean = (Sum of observations) / n
+<li>397: Median Position = (n + 1) / 2
+<li>398: Mode = Most frequent value
+<li>399: Range = Max − Min
+<li>400: Variance = Σ(x − x̄)² / n
+<li>401: Linear Equation: ax + b = 0
+<li>402: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>403: Identity: (a + b)² = a² + 2ab + b²
+<li>404: Identity: (a − b)² = a² − 2ab + b²
+<li>405: Identity: a² − b² = (a − b)(a + b)
+<li>406: Area of Circle: A = πr²
+<li>407: Circumference of Circle: C = 2πr
+<li>408: Area of Triangle: A = ½bh
+<li>409: Pythagoras Theorem: a² + b² = c²
+<li>410: Area of Rectangle: A = lb
+<li>411: Volume of Cube: V = a³
+<li>412: Surface Area of Cube: SA = 6a²
+<li>413: Volume of Cylinder: V = πr²h
+<li>414: Volume of Sphere: V = (4/3)πr³
+<li>415: Surface Area of Sphere: SA = 4πr²
+<li>416: sin²θ + cos²θ = 1
+<li>417: tanθ = sinθ / cosθ
+<li>418: sinθ = 1 / cosecθ
+<li>419: cosθ = 1 / secθ
+<li>420: 1 + tan²θ = sec²θ
+<li>421: Mean = (Sum of observations) / n
+<li>422: Median Position = (n + 1) / 2
+<li>423: Mode = Most frequent value
+<li>424: Range = Max − Min
+<li>425: Variance = Σ(x − x̄)² / n
+<li>426: Linear Equation: ax + b = 0
+<li>427: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>428: Identity: (a + b)² = a² + 2ab + b²
+<li>429: Identity: (a − b)² = a² − 2ab + b²
+<li>430: Identity: a² − b² = (a − b)(a + b)
+<li>431: Area of Circle: A = πr²
+<li>432: Circumference of Circle: C = 2πr
+<li>433: Area of Triangle: A = ½bh
+<li>434: Pythagoras Theorem: a² + b² = c²
+<li>435: Area of Rectangle: A = lb
+<li>436: Volume of Cube: V = a³
+<li>437: Surface Area of Cube: SA = 6a²
+<li>438: Volume of Cylinder: V = πr²h
+<li>439: Volume of Sphere: V = (4/3)πr³
+<li>440: Surface Area of Sphere: SA = 4πr²
+<li>441: sin²θ + cos²θ = 1
+<li>442: tanθ = sinθ / cosθ
+<li>443: sinθ = 1 / cosecθ
+<li>444: cosθ = 1 / secθ
+<li>445: 1 + tan²θ = sec²θ
+<li>446: Mean = (Sum of observations) / n
+<li>447: Median Position = (n + 1) / 2
+<li>448: Mode = Most frequent value
+<li>449: Range = Max − Min
+<li>450: Variance = Σ(x − x̄)² / n
+<li>451: Linear Equation: ax + b = 0
+<li>452: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>453: Identity: (a + b)² = a² + 2ab + b²
+<li>454: Identity: (a − b)² = a² − 2ab + b²
+<li>455: Identity: a² − b² = (a − b)(a + b)
+<li>456: Area of Circle: A = πr²
+<li>457: Circumference of Circle: C = 2πr
+<li>458: Area of Triangle: A = ½bh
+<li>459: Pythagoras Theorem: a² + b² = c²
+<li>460: Area of Rectangle: A = lb
+<li>461: Volume of Cube: V = a³
+<li>462: Surface Area of Cube: SA = 6a²
+<li>463: Volume of Cylinder: V = πr²h
+<li>464: Volume of Sphere: V = (4/3)πr³
+<li>465: Surface Area of Sphere: SA = 4πr²
+<li>466: sin²θ + cos²θ = 1
+<li>467: tanθ = sinθ / cosθ
+<li>468: sinθ = 1 / cosecθ
+<li>469: cosθ = 1 / secθ
+<li>470: 1 + tan²θ = sec²θ
+<li>471: Mean = (Sum of observations) / n
+<li>472: Median Position = (n + 1) / 2
+<li>473: Mode = Most frequent value
+<li>474: Range = Max − Min
+<li>475: Variance = Σ(x − x̄)² / n
+<li>476: Linear Equation: ax + b = 0
+<li>477: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>478: Identity: (a + b)² = a² + 2ab + b²
+<li>479: Identity: (a − b)² = a² − 2ab + b²
+<li>480: Identity: a² − b² = (a − b)(a + b)
+<li>481: Area of Circle: A = πr²
+<li>482: Circumference of Circle: C = 2πr
+<li>483: Area of Triangle: A = ½bh
+<li>484: Pythagoras Theorem: a² + b² = c²
+<li>485: Area of Rectangle: A = lb
+<li>486: Volume of Cube: V = a³
+<li>487: Surface Area of Cube: SA = 6a²
+<li>488: Volume of Cylinder: V = πr²h
+<li>489: Volume of Sphere: V = (4/3)πr³
+<li>490: Surface Area of Sphere: SA = 4πr²
+<li>491: sin²θ + cos²θ = 1
+<li>492: tanθ = sinθ / cosθ
+<li>493: sinθ = 1 / cosecθ
+<li>494: cosθ = 1 / secθ
+<li>495: 1 + tan²θ = sec²θ
+<li>496: Mean = (Sum of observations) / n
+<li>497: Median Position = (n + 1) / 2
+<li>498: Mode = Most frequent value
+<li>499: Range = Max − Min
+<li>500: Variance = Σ(x − x̄)² / n
+<li>501: Linear Equation: ax + b = 0
+<li>502: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>503: Identity: (a + b)² = a² + 2ab + b²
+<li>504: Identity: (a − b)² = a² − 2ab + b²
+<li>505: Identity: a² − b² = (a − b)(a + b)
+<li>506: Area of Circle: A = πr²
+<li>507: Circumference of Circle: C = 2πr
+<li>508: Area of Triangle: A = ½bh
+<li>509: Pythagoras Theorem: a² + b² = c²
+<li>510: Area of Rectangle: A = lb
+<li>511: Volume of Cube: V = a³
+<li>512: Surface Area of Cube: SA = 6a²
+<li>513: Volume of Cylinder: V = πr²h
+<li>514: Volume of Sphere: V = (4/3)πr³
+<li>515: Surface Area of Sphere: SA = 4πr²
+<li>516: sin²θ + cos²θ = 1
+<li>517: tanθ = sinθ / cosθ
+<li>518: sinθ = 1 / cosecθ
+<li>519: cosθ = 1 / secθ
+<li>520: 1 + tan²θ = sec²θ
+<li>521: Mean = (Sum of observations) / n
+<li>522: Median Position = (n + 1) / 2
+<li>523: Mode = Most frequent value
+<li>524: Range = Max − Min
+<li>525: Variance = Σ(x − x̄)² / n
+<li>526: Linear Equation: ax + b = 0
+<li>527: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>528: Identity: (a + b)² = a² + 2ab + b²
+<li>529: Identity: (a − b)² = a² − 2ab + b²
+<li>530: Identity: a² − b² = (a − b)(a + b)
+<li>531: Area of Circle: A = πr²
+<li>532: Circumference of Circle: C = 2πr
+<li>533: Area of Triangle: A = ½bh
+<li>534: Pythagoras Theorem: a² + b² = c²
+<li>535: Area of Rectangle: A = lb
+<li>536: Volume of Cube: V = a³
+<li>537: Surface Area of Cube: SA = 6a²
+<li>538: Volume of Cylinder: V = πr²h
+<li>539: Volume of Sphere: V = (4/3)πr³
+<li>540: Surface Area of Sphere: SA = 4πr²
+<li>541: sin²θ + cos²θ = 1
+<li>542: tanθ = sinθ / cosθ
+<li>543: sinθ = 1 / cosecθ
+<li>544: cosθ = 1 / secθ
+<li>545: 1 + tan²θ = sec²θ
+<li>546: Mean = (Sum of observations) / n
+<li>547: Median Position = (n + 1) / 2
+<li>548: Mode = Most frequent value
+<li>549: Range = Max − Min
+<li>550: Variance = Σ(x − x̄)² / n
+<li>551: Linear Equation: ax + b = 0
+<li>552: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>553: Identity: (a + b)² = a² + 2ab + b²
+<li>554: Identity: (a − b)² = a² − 2ab + b²
+<li>555: Identity: a² − b² = (a − b)(a + b)
+<li>556: Area of Circle: A = πr²
+<li>557: Circumference of Circle: C = 2πr
+<li>558: Area of Triangle: A = ½bh
+<li>559: Pythagoras Theorem: a² + b² = c²
+<li>560: Area of Rectangle: A = lb
+<li>561: Volume of Cube: V = a³
+<li>562: Surface Area of Cube: SA = 6a²
+<li>563: Volume of Cylinder: V = πr²h
+<li>564: Volume of Sphere: V = (4/3)πr³
+<li>565: Surface Area of Sphere: SA = 4πr²
+<li>566: sin²θ + cos²θ = 1
+<li>567: tanθ = sinθ / cosθ
+<li>568: sinθ = 1 / cosecθ
+<li>569: cosθ = 1 / secθ
+<li>570: 1 + tan²θ = sec²θ
+<li>571: Mean = (Sum of observations) / n
+<li>572: Median Position = (n + 1) / 2
+<li>573: Mode = Most frequent value
+<li>574: Range = Max − Min
+<li>575: Variance = Σ(x − x̄)² / n
+<li>576: Linear Equation: ax + b = 0
+<li>577: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>578: Identity: (a + b)² = a² + 2ab + b²
+<li>579: Identity: (a − b)² = a² − 2ab + b²
+<li>580: Identity: a² − b² = (a − b)(a + b)
+<li>581: Area of Circle: A = πr²
+<li>582: Circumference of Circle: C = 2πr
+<li>583: Area of Triangle: A = ½bh
+<li>584: Pythagoras Theorem: a² + b² = c²
+<li>585: Area of Rectangle: A = lb
+<li>586: Volume of Cube: V = a³
+<li>587: Surface Area of Cube: SA = 6a²
+<li>588: Volume of Cylinder: V = πr²h
+<li>589: Volume of Sphere: V = (4/3)πr³
+<li>590: Surface Area of Sphere: SA = 4πr²
+<li>591: sin²θ + cos²θ = 1
+<li>592: tanθ = sinθ / cosθ
+<li>593: sinθ = 1 / cosecθ
+<li>594: cosθ = 1 / secθ
+<li>595: 1 + tan²θ = sec²θ
+<li>596: Mean = (Sum of observations) / n
+<li>597: Median Position = (n + 1) / 2
+<li>598: Mode = Most frequent value
+<li>599: Range = Max − Min
+<li>600: Variance = Σ(x − x̄)² / n
+<li>601: Linear Equation: ax + b = 0
+<li>602: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>603: Identity: (a + b)² = a² + 2ab + b²
+<li>604: Identity: (a − b)² = a² − 2ab + b²
+<li>605: Identity: a² − b² = (a − b)(a + b)
+<li>606: Area of Circle: A = πr²
+<li>607: Circumference of Circle: C = 2πr
+<li>608: Area of Triangle: A = ½bh
+<li>609: Pythagoras Theorem: a² + b² = c²
+<li>610: Area of Rectangle: A = lb
+<li>611: Volume of Cube: V = a³
+<li>612: Surface Area of Cube: SA = 6a²
+<li>613: Volume of Cylinder: V = πr²h
+<li>614: Volume of Sphere: V = (4/3)πr³
+<li>615: Surface Area of Sphere: SA = 4πr²
+<li>616: sin²θ + cos²θ = 1
+<li>617: tanθ = sinθ / cosθ
+<li>618: sinθ = 1 / cosecθ
+<li>619: cosθ = 1 / secθ
+<li>620: 1 + tan²θ = sec²θ
+<li>621: Mean = (Sum of observations) / n
+<li>622: Median Position = (n + 1) / 2
+<li>623: Mode = Most frequent value
+<li>624: Range = Max − Min
+<li>625: Variance = Σ(x − x̄)² / n
+<li>626: Linear Equation: ax + b = 0
+<li>627: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>628: Identity: (a + b)² = a² + 2ab + b²
+<li>629: Identity: (a − b)² = a² − 2ab + b²
+<li>630: Identity: a² − b² = (a − b)(a + b)
+<li>631: Area of Circle: A = πr²
+<li>632: Circumference of Circle: C = 2πr
+<li>633: Area of Triangle: A = ½bh
+<li>634: Pythagoras Theorem: a² + b² = c²
+<li>635: Area of Rectangle: A = lb
+<li>636: Volume of Cube: V = a³
+<li>637: Surface Area of Cube: SA = 6a²
+<li>638: Volume of Cylinder: V = πr²h
+<li>639: Volume of Sphere: V = (4/3)πr³
+<li>640: Surface Area of Sphere: SA = 4πr²
+<li>641: sin²θ + cos²θ = 1
+<li>642: tanθ = sinθ / cosθ
+<li>643: sinθ = 1 / cosecθ
+<li>644: cosθ = 1 / secθ
+<li>645: 1 + tan²θ = sec²θ
+<li>646: Mean = (Sum of observations) / n
+<li>647: Median Position = (n + 1) / 2
+<li>648: Mode = Most frequent value
+<li>649: Range = Max − Min
+<li>650: Variance = Σ(x − x̄)² / n
+<li>651: Linear Equation: ax + b = 0
+<li>652: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>653: Identity: (a + b)² = a² + 2ab + b²
+<li>654: Identity: (a − b)² = a² − 2ab + b²
+<li>655: Identity: a² − b² = (a − b)(a + b)
+<li>656: Area of Circle: A = πr²
+<li>657: Circumference of Circle: C = 2πr
+<li>658: Area of Triangle: A = ½bh
+<li>659: Pythagoras Theorem: a² + b² = c²
+<li>660: Area of Rectangle: A = lb
+<li>661: Volume of Cube: V = a³
+<li>662: Surface Area of Cube: SA = 6a²
+<li>663: Volume of Cylinder: V = πr²h
+<li>664: Volume of Sphere: V = (4/3)πr³
+<li>665: Surface Area of Sphere: SA = 4πr²
+<li>666: sin²θ + cos²θ = 1
+<li>667: tanθ = sinθ / cosθ
+<li>668: sinθ = 1 / cosecθ
+<li>669: cosθ = 1 / secθ
+<li>670: 1 + tan²θ = sec²θ
+<li>671: Mean = (Sum of observations) / n
+<li>672: Median Position = (n + 1) / 2
+<li>673: Mode = Most frequent value
+<li>674: Range = Max − Min
+<li>675: Variance = Σ(x − x̄)² / n
+<li>676: Linear Equation: ax + b = 0
+<li>677: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>678: Identity: (a + b)² = a² + 2ab + b²
+<li>679: Identity: (a − b)² = a² − 2ab + b²
+<li>680: Identity: a² − b² = (a − b)(a + b)
+<li>681: Area of Circle: A = πr²
+<li>682: Circumference of Circle: C = 2πr
+<li>683: Area of Triangle: A = ½bh
+<li>684: Pythagoras Theorem: a² + b² = c²
+<li>685: Area of Rectangle: A = lb
+<li>686: Volume of Cube: V = a³
+<li>687: Surface Area of Cube: SA = 6a²
+<li>688: Volume of Cylinder: V = πr²h
+<li>689: Volume of Sphere: V = (4/3)πr³
+<li>690: Surface Area of Sphere: SA = 4πr²
+<li>691: sin²θ + cos²θ = 1
+<li>692: tanθ = sinθ / cosθ
+<li>693: sinθ = 1 / cosecθ
+<li>694: cosθ = 1 / secθ
+<li>695: 1 + tan²θ = sec²θ
+<li>696: Mean = (Sum of observations) / n
+<li>697: Median Position = (n + 1) / 2
+<li>698: Mode = Most frequent value
+<li>699: Range = Max − Min
+<li>700: Variance = Σ(x − x̄)² / n
+<li>701: Linear Equation: ax + b = 0
+<li>702: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>703: Identity: (a + b)² = a² + 2ab + b²
+<li>704: Identity: (a − b)² = a² − 2ab + b²
+<li>705: Identity: a² − b² = (a − b)(a + b)
+<li>706: Area of Circle: A = πr²
+<li>707: Circumference of Circle: C = 2πr
+<li>708: Area of Triangle: A = ½bh
+<li>709: Pythagoras Theorem: a² + b² = c²
+<li>710: Area of Rectangle: A = lb
+<li>711: Volume of Cube: V = a³
+<li>712: Surface Area of Cube: SA = 6a²
+<li>713: Volume of Cylinder: V = πr²h
+<li>714: Volume of Sphere: V = (4/3)πr³
+<li>715: Surface Area of Sphere: SA = 4πr²
+<li>716: sin²θ + cos²θ = 1
+<li>717: tanθ = sinθ / cosθ
+<li>718: sinθ = 1 / cosecθ
+<li>719: cosθ = 1 / secθ
+<li>720: 1 + tan²θ = sec²θ
+<li>721: Mean = (Sum of observations) / n
+<li>722: Median Position = (n + 1) / 2
+<li>723: Mode = Most frequent value
+<li>724: Range = Max − Min
+<li>725: Variance = Σ(x − x̄)² / n
+<li>726: Linear Equation: ax + b = 0
+<li>727: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>728: Identity: (a + b)² = a² + 2ab + b²
+<li>729: Identity: (a − b)² = a² − 2ab + b²
+<li>730: Identity: a² − b² = (a − b)(a + b)
+<li>731: Area of Circle: A = πr²
+<li>732: Circumference of Circle: C = 2πr
+<li>733: Area of Triangle: A = ½bh
+<li>734: Pythagoras Theorem: a² + b² = c²
+<li>735: Area of Rectangle: A = lb
+<li>736: Volume of Cube: V = a³
+<li>737: Surface Area of Cube: SA = 6a²
+<li>738: Volume of Cylinder: V = πr²h
+<li>739: Volume of Sphere: V = (4/3)πr³
+<li>740: Surface Area of Sphere: SA = 4πr²
+<li>741: sin²θ + cos²θ = 1
+<li>742: tanθ = sinθ / cosθ
+<li>743: sinθ = 1 / cosecθ
+<li>744: cosθ = 1 / secθ
+<li>745: 1 + tan²θ = sec²θ
+<li>746: Mean = (Sum of observations) / n
+<li>747: Median Position = (n + 1) / 2
+<li>748: Mode = Most frequent value
+<li>749: Range = Max − Min
+<li>750: Variance = Σ(x − x̄)² / n
+<li>751: Linear Equation: ax + b = 0
+<li>752: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>753: Identity: (a + b)² = a² + 2ab + b²
+<li>754: Identity: (a − b)² = a² − 2ab + b²
+<li>755: Identity: a² − b² = (a − b)(a + b)
+<li>756: Area of Circle: A = πr²
+<li>757: Circumference of Circle: C = 2πr
+<li>758: Area of Triangle: A = ½bh
+<li>759: Pythagoras Theorem: a² + b² = c²
+<li>760: Area of Rectangle: A = lb
+<li>761: Volume of Cube: V = a³
+<li>762: Surface Area of Cube: SA = 6a²
+<li>763: Volume of Cylinder: V = πr²h
+<li>764: Volume of Sphere: V = (4/3)πr³
+<li>765: Surface Area of Sphere: SA = 4πr²
+<li>766: sin²θ + cos²θ = 1
+<li>767: tanθ = sinθ / cosθ
+<li>768: sinθ = 1 / cosecθ
+<li>769: cosθ = 1 / secθ
+<li>770: 1 + tan²θ = sec²θ
+<li>771: Mean = (Sum of observations) / n
+<li>772: Median Position = (n + 1) / 2
+<li>773: Mode = Most frequent value
+<li>774: Range = Max − Min
+<li>775: Variance = Σ(x − x̄)² / n
+<li>776: Linear Equation: ax + b = 0
+<li>777: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>778: Identity: (a + b)² = a² + 2ab + b²
+<li>779: Identity: (a − b)² = a² − 2ab + b²
+<li>780: Identity: a² − b² = (a − b)(a + b)
+<li>781: Area of Circle: A = πr²
+<li>782: Circumference of Circle: C = 2πr
+<li>783: Area of Triangle: A = ½bh
+<li>784: Pythagoras Theorem: a² + b² = c²
+<li>785: Area of Rectangle: A = lb
+<li>786: Volume of Cube: V = a³
+<li>787: Surface Area of Cube: SA = 6a²
+<li>788: Volume of Cylinder: V = πr²h
+<li>789: Volume of Sphere: V = (4/3)πr³
+<li>790: Surface Area of Sphere: SA = 4πr²
+<li>791: sin²θ + cos²θ = 1
+<li>792: tanθ = sinθ / cosθ
+<li>793: sinθ = 1 / cosecθ
+<li>794: cosθ = 1 / secθ
+<li>795: 1 + tan²θ = sec²θ
+<li>796: Mean = (Sum of observations) / n
+<li>797: Median Position = (n + 1) / 2
+<li>798: Mode = Most frequent value
+<li>799: Range = Max − Min
+<li>800: Variance = Σ(x − x̄)² / n
+<li>801: Linear Equation: ax + b = 0
+<li>802: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>803: Identity: (a + b)² = a² + 2ab + b²
+<li>804: Identity: (a − b)² = a² − 2ab + b²
+<li>805: Identity: a² − b² = (a − b)(a + b)
+<li>806: Area of Circle: A = πr²
+<li>807: Circumference of Circle: C = 2πr
+<li>808: Area of Triangle: A = ½bh
+<li>809: Pythagoras Theorem: a² + b² = c²
+<li>810: Area of Rectangle: A = lb
+<li>811: Volume of Cube: V = a³
+<li>812: Surface Area of Cube: SA = 6a²
+<li>813: Volume of Cylinder: V = πr²h
+<li>814: Volume of Sphere: V = (4/3)πr³
+<li>815: Surface Area of Sphere: SA = 4πr²
+<li>816: sin²θ + cos²θ = 1
+<li>817: tanθ = sinθ / cosθ
+<li>818: sinθ = 1 / cosecθ
+<li>819: cosθ = 1 / secθ
+<li>820: 1 + tan²θ = sec²θ
+<li>821: Mean = (Sum of observations) / n
+<li>822: Median Position = (n + 1) / 2
+<li>823: Mode = Most frequent value
+<li>824: Range = Max − Min
+<li>825: Variance = Σ(x − x̄)² / n
+<li>826: Linear Equation: ax + b = 0
+<li>827: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>828: Identity: (a + b)² = a² + 2ab + b²
+<li>829: Identity: (a − b)² = a² − 2ab + b²
+<li>830: Identity: a² − b² = (a − b)(a + b)
+<li>831: Area of Circle: A = πr²
+<li>832: Circumference of Circle: C = 2πr
+<li>833: Area of Triangle: A = ½bh
+<li>834: Pythagoras Theorem: a² + b² = c²
+<li>835: Area of Rectangle: A = lb
+<li>836: Volume of Cube: V = a³
+<li>837: Surface Area of Cube: SA = 6a²
+<li>838: Volume of Cylinder: V = πr²h
+<li>839: Volume of Sphere: V = (4/3)πr³
+<li>840: Surface Area of Sphere: SA = 4πr²
+<li>841: sin²θ + cos²θ = 1
+<li>842: tanθ = sinθ / cosθ
+<li>843: sinθ = 1 / cosecθ
+<li>844: cosθ = 1 / secθ
+<li>845: 1 + tan²θ = sec²θ
+<li>846: Mean = (Sum of observations) / n
+<li>847: Median Position = (n + 1) / 2
+<li>848: Mode = Most frequent value
+<li>849: Range = Max − Min
+<li>850: Variance = Σ(x − x̄)² / n
+<li>851: Linear Equation: ax + b = 0
+<li>852: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>853: Identity: (a + b)² = a² + 2ab + b²
+<li>854: Identity: (a − b)² = a² − 2ab + b²
+<li>855: Identity: a² − b² = (a − b)(a + b)
+<li>856: Area of Circle: A = πr²
+<li>857: Circumference of Circle: C = 2πr
+<li>858: Area of Triangle: A = ½bh
+<li>859: Pythagoras Theorem: a² + b² = c²
+<li>860: Area of Rectangle: A = lb
+<li>861: Volume of Cube: V = a³
+<li>862: Surface Area of Cube: SA = 6a²
+<li>863: Volume of Cylinder: V = πr²h
+<li>864: Volume of Sphere: V = (4/3)πr³
+<li>865: Surface Area of Sphere: SA = 4πr²
+<li>866: sin²θ + cos²θ = 1
+<li>867: tanθ = sinθ / cosθ
+<li>868: sinθ = 1 / cosecθ
+<li>869: cosθ = 1 / secθ
+<li>870: 1 + tan²θ = sec²θ
+<li>871: Mean = (Sum of observations) / n
+<li>872: Median Position = (n + 1) / 2
+<li>873: Mode = Most frequent value
+<li>874: Range = Max − Min
+<li>875: Variance = Σ(x − x̄)² / n
+<li>876: Linear Equation: ax + b = 0
+<li>877: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>878: Identity: (a + b)² = a² + 2ab + b²
+<li>879: Identity: (a − b)² = a² − 2ab + b²
+<li>880: Identity: a² − b² = (a − b)(a + b)
+<li>881: Area of Circle: A = πr²
+<li>882: Circumference of Circle: C = 2πr
+<li>883: Area of Triangle: A = ½bh
+<li>884: Pythagoras Theorem: a² + b² = c²
+<li>885: Area of Rectangle: A = lb
+<li>886: Volume of Cube: V = a³
+<li>887: Surface Area of Cube: SA = 6a²
+<li>888: Volume of Cylinder: V = πr²h
+<li>889: Volume of Sphere: V = (4/3)πr³
+<li>890: Surface Area of Sphere: SA = 4πr²
+<li>891: sin²θ + cos²θ = 1
+<li>892: tanθ = sinθ / cosθ
+<li>893: sinθ = 1 / cosecθ
+<li>894: cosθ = 1 / secθ
+<li>895: 1 + tan²θ = sec²θ
+<li>896: Mean = (Sum of observations) / n
+<li>897: Median Position = (n + 1) / 2
+<li>898: Mode = Most frequent value
+<li>899: Range = Max − Min
+<li>900: Variance = Σ(x − x̄)² / n
+<li>901: Linear Equation: ax + b = 0
+<li>902: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>903: Identity: (a + b)² = a² + 2ab + b²
+<li>904: Identity: (a − b)² = a² − 2ab + b²
+<li>905: Identity: a² − b² = (a − b)(a + b)
+<li>906: Area of Circle: A = πr²
+<li>907: Circumference of Circle: C = 2πr
+<li>908: Area of Triangle: A = ½bh
+<li>909: Pythagoras Theorem: a² + b² = c²
+<li>910: Area of Rectangle: A = lb
+<li>911: Volume of Cube: V = a³
+<li>912: Surface Area of Cube: SA = 6a²
+<li>913: Volume of Cylinder: V = πr²h
+<li>914: Volume of Sphere: V = (4/3)πr³
+<li>915: Surface Area of Sphere: SA = 4πr²
+<li>916: sin²θ + cos²θ = 1
+<li>917: tanθ = sinθ / cosθ
+<li>918: sinθ = 1 / cosecθ
+<li>919: cosθ = 1 / secθ
+<li>920: 1 + tan²θ = sec²θ
+<li>921: Mean = (Sum of observations) / n
+<li>922: Median Position = (n + 1) / 2
+<li>923: Mode = Most frequent value
+<li>924: Range = Max − Min
+<li>925: Variance = Σ(x − x̄)² / n
+<li>926: Linear Equation: ax + b = 0
+<li>927: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>928: Identity: (a + b)² = a² + 2ab + b²
+<li>929: Identity: (a − b)² = a² − 2ab + b²
+<li>930: Identity: a² − b² = (a − b)(a + b)
+<li>931: Area of Circle: A = πr²
+<li>932: Circumference of Circle: C = 2πr
+<li>933: Area of Triangle: A = ½bh
+<li>934: Pythagoras Theorem: a² + b² = c²
+<li>935: Area of Rectangle: A = lb
+<li>936: Volume of Cube: V = a³
+<li>937: Surface Area of Cube: SA = 6a²
+<li>938: Volume of Cylinder: V = πr²h
+<li>939: Volume of Sphere: V = (4/3)πr³
+<li>940: Surface Area of Sphere: SA = 4πr²
+<li>941: sin²θ + cos²θ = 1
+<li>942: tanθ = sinθ / cosθ
+<li>943: sinθ = 1 / cosecθ
+<li>944: cosθ = 1 / secθ
+<li>945: 1 + tan²θ = sec²θ
+<li>946: Mean = (Sum of observations) / n
+<li>947: Median Position = (n + 1) / 2
+<li>948: Mode = Most frequent value
+<li>949: Range = Max − Min
+<li>950: Variance = Σ(x − x̄)² / n
+<li>951: Linear Equation: ax + b = 0
+<li>952: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>953: Identity: (a + b)² = a² + 2ab + b²
+<li>954: Identity: (a − b)² = a² − 2ab + b²
+<li>955: Identity: a² − b² = (a − b)(a + b)
+<li>956: Area of Circle: A = πr²
+<li>957: Circumference of Circle: C = 2πr
+<li>958: Area of Triangle: A = ½bh
+<li>959: Pythagoras Theorem: a² + b² = c²
+<li>960: Area of Rectangle: A = lb
+<li>961: Volume of Cube: V = a³
+<li>962: Surface Area of Cube: SA = 6a²
+<li>963: Volume of Cylinder: V = πr²h
+<li>964: Volume of Sphere: V = (4/3)πr³
+<li>965: Surface Area of Sphere: SA = 4πr²
+<li>966: sin²θ + cos²θ = 1
+<li>967: tanθ = sinθ / cosθ
+<li>968: sinθ = 1 / cosecθ
+<li>969: cosθ = 1 / secθ
+<li>970: 1 + tan²θ = sec²θ
+<li>971: Mean = (Sum of observations) / n
+<li>972: Median Position = (n + 1) / 2
+<li>973: Mode = Most frequent value
+<li>974: Range = Max − Min
+<li>975: Variance = Σ(x − x̄)² / n
+<li>976: Linear Equation: ax + b = 0
+<li>977: Quadratic Formula: x = [-b ± √(b² − 4ac)] / 2a
+<li>978: Identity: (a + b)² = a² + 2ab + b²
+<li>979: Identity: (a − b)² = a² − 2ab + b²
+<li>980: Identity: a² − b² = (a − b)(a + b)
+<li>981: Area of Circle: A = πr²
+<li>982: Circumference of Circle: C = 2πr
+<li>983: Area of Triangle: A = ½bh
+<li>984: Pythagoras Theorem: a² + b² = c²
+<li>985: Area of Rectangle: A = lb
+<li>986: Volume of Cube: V = a³
+<li>987: Surface Area of Cube: SA = 6a²
+<li>988: Volume of Cylinder: V = πr²h
+<li>989: Volume of Sphere: V = (4/3)πr³
+<li>990: Surface Area of Sphere: SA = 4πr²
+<li>991: sin²θ + cos²θ = 1
+<li>992: tanθ = sinθ / cosθ
+<li>993: sinθ = 1 / cosecθ
+<li>994: cosθ = 1 / secθ
+<li>995: 1 + tan²θ = sec²θ
+<li>996: Mean = (Sum of observations) / n
+<li>997: Median Position = (n + 1) / 2
+<li>998: Mode = Most frequent value
+<li>999: Range = Max − Min
+<li>1000: Variance = Σ(x − x̄)² / n
+
+                                    </ul>
+                                </div>
+                                <div class="formula-category">
+                                    <h4>Physics</h4>
+                                    <ul>
+                                        <li>Newton's Second Law: F = ma</li>
+                                        <li>Kinetic Energy: KE = ½mv²</li>
+                                        <li>Ohm's Law: V = IR</li>
+                                        <li>Work Done: W = Fd cosθ</li>
+<li>Speed: v = d / t</li>
+<li>Velocity: v = displacement / time</li>
+<li>Acceleration: a = (v − u) / t</li>
+<li>First Equation of Motion: v = u + at</li>
+<li>Second Equation of Motion: s = ut + ½at²</li>
+<li>Third Equation of Motion: v² = u² + 2as</li>
+<li>Force: F = ma</li>
+<li>Momentum: p = mv</li>
+<li>Impulse: I = Ft</li>
+<li>Work: W = F × s</li>
+<li>Power: P = W / t</li>
+<li>Kinetic Energy: KE = ½mv²</li>
+<li>Potential Energy: PE = mgh</li>
+<li>Gravitational Force: F = Gm₁m₂ / r²</li>
+<li>Pressure: P = F / A</li>
+<li>Density: ρ = m / V</li>
+<li>Relative Density: RD = density of substance / density of water</li>
+<li>Buoyant Force: FB = ρVg</li>
+<li>Wave Speed: v = fλ</li>
+<li>Frequency: f = 1 / T</li>
+<li>Time Period: T = 1 / f</li>
+<li>Ohm’s Law: V = IR</li>
+<li>Electric Current: I = Q / t</li>
+<li>Electric Charge: Q = It</li>
+<li>Electric Power: P = VI</li>
+<li>Electric Energy: E = Pt</li>
+<li>Resistance: R = V / I</li>
+<li>Series Resistance: R = R₁ + R₂</li>
+<li>Parallel Resistance: 1/R = 1/R₁ + 1/R₂</li>
+<li>Magnetic Force: F = BIL</li>
+<li>Magnetic Flux: Φ = BA cosθ</li>
+<li>Faraday’s Law: ε = −dΦ/dt</li>
+<li>Heat: Q = mcΔT</li>
+<li>Specific Heat Capacity: c = Q / mΔT</li>
+<li>Latent Heat: Q = mL</li>
+<li>Linear Expansion: ΔL = αLΔT</li>
+<li>Area Expansion: ΔA = βAΔT</li>
+<li>Volume Expansion: ΔV = γVΔT</li>
+<li>Mirror Formula: 1/f = 1/v + 1/u</li>
+<li>Magnification: m = v / u</li>
+<li>Lens Formula: 1/f = 1/v − 1/u</li>
+<li>Power of Lens: P = 1 / f</li>
+<li>Refractive Index: μ = sin i / sin r</li>
+<li>Snell’s Law: μ₁sinθ₁ = μ₂sinθ₂</li>
+<li>Critical Angle: sin C = 1 / μ</li>
+<li>Energy–Mass Relation: E = mc²</li>
+<li>Photon Energy: E = hf</li>
+<li>De Broglie Wavelength: λ = h / mv</li>
+<li>Torque: τ = r × F</li>
+<li>Angular Velocity: ω = θ / t</li>
+<li>Centripetal Force: F = mv² / r</li>
+<li>Centripetal Acceleration: a = v² / r</li>
+<li>Escape Velocity: ve = √(2gR)</li>
+<li>Gravitational Potential Energy: U = −GMm / r</li>
+<li>Sound Intensity: I = P / A</li>
+<li>Loudness Level: β = 10 log(I/I₀)</li>
+<li>Capacitance: C = Q / V</li>
+<li>Energy Stored in Capacitor: E = ½CV²</li>
+<li>Drift Velocity: vd = I / nqA</li>
+<li>Resistivity: ρ = RA / l</li>
+<li>Current Density: J = I / A</li>
+<li>Magnetic Field: B = F / IL</li>
+<li>Pressure in Liquid: P = hρg</li>
+<li>Thrust: T = F / A</li>
+<li>Efficiency: η = (Useful output / Input) × 100</li>
+<li>Spring Force (Hooke’s Law): F = −kx</li>
+<li>Spring Potential Energy: PE = ½kx²</li>
+<li>Angular Momentum: L = mvr</li>
+<li>Moment of Force: τ = F × r</li>
+<li>Power (Rotational): P = τω</li>
+<li>Gravitational Acceleration: g = GM / R²</li>
+<li>Work by Gravity: W = mgh</li>
+<li>Average Speed: Total distance / Total time</li>
+<li>Average Velocity: Total displacement / Total time</li>
+<li>Intensity of Electric Field: E = F / q</li>
+<li>Electric Field: E = V / d</li>
+<li>Potential Difference: V = W / Q</li>
+
+                                    </ul>
+                                </div>
+                                <div class="formula-category">
+                                    <h4>Chemistry</h4>
+                                    <ul>
+                                        <li>Ideal Gas Law: PV = nRT</li>
+                                        <li>Molarity: M = moles/volume</li>
+                                        <li>pH Formula: pH = -log[H⁺]</li>
+<li>Water: H₂O</li>
+<li>Hydrogen Peroxide: H₂O₂</li>
+<li>Oxygen: O₂</li>
+<li>Ozone: O₃</li>
+<li>Hydrogen: H₂</li>
+<li>Nitrogen: N₂</li>
+<li>Carbon Dioxide: CO₂</li>
+<li>Carbon Monoxide: CO</li>
+<li>Methane: CH₄</li>
+<li>Ethane: C₂H₆</li>
+<li>Ethene: C₂H₄</li>
+<li>Ethyne: C₂H₂</li>
+<li>Ammonia: NH₃</li>
+<li>Nitric Acid: HNO₃</li>
+<li>Nitrous Acid: HNO₂</li>
+<li>Sulphuric Acid: H₂SO₄</li>
+<li>Sulphurous Acid: H₂SO₃</li>
+<li>Hydrochloric Acid: HCl</li>
+<li>Phosphoric Acid: H₃PO₄</li>
+<li>Carbonic Acid: H₂CO₃</li>
+<li>Sodium Chloride: NaCl</li>
+<li>Sodium Hydroxide: NaOH</li>
+<li>Potassium Hydroxide: KOH</li>
+<li>Calcium Hydroxide: Ca(OH)₂</li>
+<li>Sodium Carbonate: Na₂CO₃</li>
+<li>Sodium Bicarbonate: NaHCO₃</li>
+<li>Calcium Carbonate: CaCO₃</li>
+<li>Calcium Oxide: CaO</li>
+<li>Calcium Chloride: CaCl₂</li>
+<li>Magnesium Oxide: MgO</li>
+<li>Magnesium Sulphate: MgSO₄</li>
+<li>Copper Sulphate: CuSO₄</li>
+<li>Ferrous Sulphate: FeSO₄</li>
+<li>Ferric Chloride: FeCl₃</li>
+<li>Aluminium Oxide: Al₂O₃</li>
+<li>Aluminium Chloride: AlCl₃</li>
+<li>Ammonium Chloride: NH₄Cl</li>
+<li>Ammonium Sulphate: (NH₄)₂SO₄</li>
+<li>Ammonium Nitrate: NH₄NO₃</li>
+<li>Glucose: C₆H₁₂O₆</li>
+<li>Fructose: C₆H₁₂O₆</li>
+<li>Sucrose: C₁₂H₂₂O₁₁</li>
+<li>Ethanol: C₂H₅OH</li>
+<li>Methanol: CH₃OH</li>
+<li>Acetic Acid: CH₃COOH</li>
+<li>Formic Acid: HCOOH</li>
+<li>Benzene: C₆H₆</li>
+<li>Toluene: C₇H₈</li>
+<li>Phenol: C₆H₅OH</li>
+<li>Aniline: C₆H₅NH₂</li>
+<li>Urea: CO(NH₂)₂</li>
+<li>Sodium Nitrate: NaNO₃</li>
+<li>Potassium Nitrate: KNO₃</li>
+<li>Silver Nitrate: AgNO₃</li>
+<li>Lead Nitrate: Pb(NO₃)₂</li>
+<li>Sodium Sulphate: Na₂SO₄</li>
+<li>Zinc Sulphate: ZnSO₄</li>
+<li>Zinc Oxide: ZnO</li>
+<li>Iron Oxide: Fe₂O₃</li>
+<li>Carbon Tetrachloride: CCl₄</li>
+<li>Chloroform: CHCl₃</li>
+<li>Methane Sulphonic Acid: CH₃SO₃H</li>
+<li>Bleaching Powder: CaOCl₂</li>
+<li>Baking Soda: NaHCO₃</li>
+<li>Washing Soda: Na₂CO₃·10H₂O</li>
+<li>Plaster of Paris: CaSO₄·½H₂O</li>
+<li>Gypsum: CaSO₄·2H₂O</li>
+<li>Quick Lime: CaO</li>
+<li>Slaked Lime: Ca(OH)₂</li>
+<li>Hydrogen Sulphide: H₂S</li>
+<li>Sulphur Dioxide: SO₂</li>
+<li>Sulphur Trioxide: SO₃</li>
+<li>Nitrogen Dioxide: NO₂</li>
+<li>Nitric Oxide: NO</li>
+<li>Phosphine: PH₃</li>
+<li>Hydrogen Chloride Gas: HCl</li>
+<li>Sodium Hypochlorite: NaOCl</li>
+<li>Potassium Permanganate: KMnO₄</li>
+<li>Potassium Dichromate: K₂Cr₂O₇</li>
+<li>Sodium Thiosulphate: Na₂S₂O₃</li>
+<li>Calcium Phosphate: Ca₃(PO₄)₂</li>
+<li>Magnesium Chloride: MgCl₂</li>
+<li>Aluminium Sulphate: Al₂(SO₄)₃</li>
+<li>Iron Sulphide: FeS</li>
+<li>Hydrochloric Acid (aq): HCl(aq)</li>
+<li>Sodium Acetate: CH₃COONa</li>
+<li>Potassium Bromide: KBr</li>
+<li>Potassium Iodide: KI</li>
+<li>Chlorine: Cl₂</li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="questions" class="subtool">
+                            <h3><i class="fas fa-question-circle"></i> Important Questions</h3>
+                            <div class="questions-container">
+                                <select id="subject-select">
+                                    <option value="math">Mathematics</option>
+                                    <option value="physics">Physics</option>
+                                    <option value="chemistry">Chemistry</option>
+                                    <option value="cs">Computer Science</option>
+                                </select>
+                                <div class="questions-list">
+                                    <div class="question-item">
+                                        <h4>Q1: Explain the concept of derivatives in calculus.</h4>
+                                        <p><strong>Topic:</strong> Calculus | <strong>Weightage:</strong> 5 marks</p>
+                                    </div>
+                                    <div class="question-item">
+                                        <h4>Q2: State and prove Newton's laws of motion.</h4>
+                                        <p><strong>Topic:</strong> Mechanics | <strong>Weightage:</strong> 8 marks</p>
+                                    </div>
+                                    <div class="question-item">
+                                        <h4>Q3: What is object-oriented programming? Explain with examples.</h4>
+                                        <p><strong>Topic:</strong> Programming | <strong>Weightage:</strong> 10 marks</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="checklist" class="subtool">
+                            <h3><i class="fas fa-tasks"></i> Revision Checklist</h3>
+                            <div class="checklist-container">
+                                <div class="checklist-input">
+                                    <input type="text" id="checklist-item" placeholder="Add revision topic...">
+                                    <button id="add-checklist" class="btn-blue"><i class="fas fa-plus"></i> Add</button>
+                                </div>
+                                <div class="checklist-items">
+                                    <h4>Topics to Revise</h4>
+                                    <ul id="checklist-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calculators -->
+            <section id="calculators" class="tool-section">
+                <div class="tool-header green-theme">
+                    <h2><i class="fas fa-calculator"></i> Calculators</h2>
+                    <p>Various calculation tools for academic and daily needs</p>
+                </div>
+                
+                <div class="tool-container">
+                    <div class="tool-tabs">
+                        <button class="tool-tab active" data-subtool="normal-calc">Normal Calculator</button>
+                        <button class="tool-tab" data-subtool="percentage-calc">Percentage Calculator</button>
+                        <button class="tool-tab" data-subtool="gpa-calc">GPA Calculator</button>
+                        <button class="tool-tab" data-subtool="unit-converter">Unit Converter</button>
+                    </div>
+                    
+                    <div class="tool-content">
+                        <div id="normal-calc" class="subtool active">
+                            <h3><i class="fas fa-calculator"></i> Normal Calculator</h3>
+                            <div class="calculator">
+                                <div class="calc-display">
+                                    <input type="text" id="calc-display" readonly value="0">
+                                </div>
+                                <div class="calc-buttons">
+                                    <button class="calc-btn" data-value="C">C</button>
+                                    <button class="calc-btn" data-value="CE">CE</button>
+                                    <button class="calc-btn" data-value="%">%</button>
+                                    <button class="calc-btn operator" data-value="/">/</button>
+                                    <button class="calc-btn" data-value="7">7</button>
+                                    <button class="calc-btn" data-value="8">8</button>
+                                    <button class="calc-btn" data-value="9">9</button>
+                                    <button class="calc-btn operator" data-value="*">×</button>
+                                    <button class="calc-btn" data-value="4">4</button>
+                                    <button class="calc-btn" data-value="5">5</button>
+                                    <button class="calc-btn" data-value="6">6</button>
+                                    <button class="calc-btn operator" data-value="-">-</button>
+                                    <button class="calc-btn" data-value="1">1</button>
+                                    <button class="calc-btn" data-value="2">2</button>
+                                    <button class="calc-btn" data-value="3">3</button>
+                                    <button class="calc-btn operator" data-value="+">+</button>
+                                    <button class="calc-btn" data-value="0">0</button>
+                                    <button class="calc-btn" data-value=".">.</button>
+                                    <button class="calc-btn equals" data-value="=">=</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="percentage-calc" class="subtool">
+                            <h3><i class="fas fa-percentage"></i> Percentage Calculator</h3>
+                            <div class="percentage-calc">
+                                <div class="calc-input-group">
+                                    <label>What is <input type="number" id="percent-of" placeholder="X"> % of 
+                                    <input type="number" id="percent-number" placeholder="Y">?</label>
+                                    <button id="calc-percentage" class="btn-green">Calculate</button>
+                                    <div class="result" id="percentage-result"></div>
+                                </div>
+                                <div class="calc-input-group">
+                                    <label><input type="number" id="value1" placeholder="X"> is what percent of 
+                                    <input type="number" id="value2" placeholder="Y">?</label>
+                                    <button id="calc-percent-diff" class="btn-green">Calculate</button>
+                                    <div class="result" id="percent-diff-result"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="gpa-calc" class="subtool">
+                            <h3><i class="fas fa-chart-line"></i> GPA / CGPA Calculator</h3>
+                            <div class="gpa-calculator">
+                                <div class="subject-entry">
+                                    <input type="text" id="subject-name" placeholder="Subject Name">
+                                    <input type="number" id="credit-hours" placeholder="Credits" min="1" max="5">
+                                    <select id="grade-select">
+                                        <option value="4.0">A (4.0)</option>
+                                        <option value="3.7">A- (3.7)</option>
+                                        <option value="3.3">B+ (3.3)</option>
+                                        <option value="3.0">B (3.0)</option>
+                                        <option value="2.7">B- (2.7)</option>
+                                        <option value="2.3">C+ (2.3)</option>
+                                        <option value="2.0">C (2.0)</option>
+                                        <option value="1.7">C- (1.7)</option>
+                                        <option value="1.3">D+ (1.3)</option>
+                                        <option value="1.0">D (1.0)</option>
+                                        <option value="0.0">F (0.0)</option>
+                                    </select>
+                                    <button id="add-subject" class="btn-green"><i class="fas fa-plus"></i> Add</button>
+                                </div>
+                                <div class="subjects-list">
+                                    <table id="subjects-table">
+                                        <thead>
+                                            <tr><th>Subject</th><th>Credits</th><th>Grade</th><th>Action</th></tr>
+                                        </thead>
+                                        <tbody id="subjects-tbody"></tbody>
+                                    </table>
+                                </div>
+                                <div class="gpa-result">
+                                    <button id="calculate-gpa" class="btn-green">Calculate GPA</button>
+                                    <div class="result-box">
+                                        <h4>Your GPA: <span id="gpa-value">0.00</span></h4>
+                                        <p>Total Credits: <span id="total-credits">0</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="unit-converter" class="subtool">
+                            <h3><i class="fas fa-exchange-alt"></i> Unit Converter</h3>
+                            <div class="unit-converter">
+                                <div class="converter-group">
+                                    <div class="converter-input">
+                                        <input type="number" id="unit-value" placeholder="Enter value" value="1">
+                                        <select id="unit-from">
+                                            <option value="meter">Meter</option>
+                                            <option value="kilometer">Kilometer</option>
+                                            <option value="centimeter">Centimeter</option>
+                                            <option value="mile">Mile</option>
+                                            <option value="feet">Feet</option>
+                                        </select>
+                                    </div>
+                                    <div class="converter-swap">
+                                        <button id="swap-units" class="btn-green"><i class="fas fa-exchange-alt"></i></button>
+                                    </div>
+                                    <div class="converter-output">
+                                        <input type="text" id="unit-result" placeholder="Result" readonly>
+                                        <select id="unit-to">
+                                            <option value="kilometer">Kilometer</option>
+                                            <option value="meter">Meter</option>
+                                            <option value="centimeter">Centimeter</option>
+                                            <option value="mile">Mile</option>
+                                            <option value="feet">Feet</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button id="convert-units" class="btn-green">Convert</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Language Tools -->
+            <section id="language-tools" class="tool-section">
+                <div class="tool-header purple-theme">
+                    <h2><i class="fas fa-language"></i> Language & Communication Tools</h2>
+                    <p>Tools for language translation, speech, and communication support</p>
+                </div>
+                
+                <div class="tool-container">
+                    <div class="tool-tabs">
+                        <button class="tool-tab active" data-subtool="translator">Language Translator</button>
+                        <button class="tool-tab" data-subtool="speech-to-text">Speech to Text</button>
+                        <button class="tool-tab" data-subtool="text-to-speech">Text to Speech</button>
+                        <button class="tool-tab" data-subtool="grammar-helper">Grammar Helper</button>
+                    </div>
+                    
+                    <div class="tool-content">
+                        <div id="translator" class="subtool active">
+                            <h3><i class="fas fa-exchange-alt"></i> Language Translator</h3>
+                            <div class="translator">
+                                <div class="language-selector">
+                                    <select id="from-lang">
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                        <option value="hi">Hindi</option>
+                                    </select>
+                                    <button id="swap-languages" class="btn-purple"><i class="fas fa-exchange-alt"></i></button>
+                                    <select id="to-lang">
+                                        <option value="es">Spanish</option>
+                                        <option value="en">English</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                        <option value="hi">Hindi</option>
+                                    </select>
+                                </div>
+                                <div class="translation-boxes">
+                                    <div class="input-box">
+                                        <textarea id="text-to-translate" placeholder="Enter text to translate...">Hello, how are you?</textarea>
+                                    </div>
+                                    <div class="output-box">
+                                        <textarea id="translated-text" placeholder="Translation will appear here..." readonly></textarea>
+                                    </div>
+                                </div>
+                                <button id="translate-btn" class="btn-purple"><i class="fas fa-language"></i> Translate</button>
+                            </div>
+                        </div>
+                        
+                        <div id="speech-to-text" class="subtool">
+                            <h3><i class="fas fa-microphone"></i> Speech to Text</h3>
+                            <div class="speech-to-text">
+                                <div class="speech-controls">
+                                    <button id="start-recording" class="btn-purple"><i class="fas fa-microphone"></i> Start Recording</button>
+                                    <button id="stop-recording" class="btn-red" disabled><i class="fas fa-stop"></i> Stop</button>
+                                </div>
+                                <div class="speech-output">
+                                    <textarea id="speech-text" placeholder="Your speech will appear here..." readonly></textarea>
+                                </div>
+                                <div class="speech-actions">
+                                    <button id="copy-speech" class="btn-purple"><i class="fas fa-copy"></i> Copy Text</button>
+                                    <button id="clear-speech" class="btn-red"><i class="fas fa-trash"></i> Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="text-to-speech" class="subtool">
+                            <h3><i class="fas fa-volume-up"></i> Text to Speech</h3>
+                            <div class="text-to-speech">
+                                <div class="tts-input">
+                                    <textarea id="tts-text" placeholder="Enter text to convert to speech...">Hello, welcome to Student Hepls.</textarea>
+                                </div>
+                                <div class="tts-controls">
+                                    <select id="voice-select"></select>
+                                    <div class="voice-settings">
+                                        <label>Speed: <span id="rate-value">1.0</span></label>
+                                        <input type="range" id="rate-slider" min="0.5" max="2" step="0.1" value="1">
+                                    </div>
+                                </div>
+                                <div class="tts-buttons">
+                                    <button id="speak-btn" class="btn-purple"><i class="fas fa-play"></i> Speak</button>
+                                    <button id="stop-tts" class="btn-red"><i class="fas fa-stop"></i> Stop</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="grammar-helper" class="subtool">
+                            <h3><i class="fas fa-spell-check"></i> Grammar Helper</h3>
+                            <div class="grammar-helper">
+                                <div class="grammar-input">
+                                    <textarea id="grammar-text" placeholder="Enter text to check grammar...">He go to school every day.</textarea>
+                                    <button id="check-grammar" class="btn-purple"><i class="fas fa-check"></i> Check Grammar</button>
+                                </div>
+                                <div class="grammar-results">
+                                    <h4>Suggestions</h4>
+                                    <div id="grammar-suggestions"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Focus Tools -->
+            <section id="focus-tools" class="tool-section">
+                <div class="tool-header red-theme">
+                    <h2><i class="fas fa-clock"></i> Focus & Productivity Tools</h2>
+                    <p>Tools to help you stay focused, organized, and productive</p>
+                </div>
+                
+                <div class="tool-container">
+                    <div class="tool-tabs">
+                        <button class="tool-tab active" data-subtool="pomodoro">Pomodoro Timer</button>
+                        <button class="tool-tab" data-subtool="todo">To-Do List</button>
+                        <button class="tool-tab" data-subtool="planner">Study Planner</button>
+                    </div>
+                    
+                    <div class="tool-content">
+                        <div id="pomodoro" class="subtool active">
+                            <h3><i class="fas fa-hourglass-half"></i> Pomodoro Timer</h3>
+                            <div class="pomodoro-timer">
+                                <div class="timer-display">
+                                    <div class="time-circle">
+                                        <div class="time-text">
+                                            <span id="minutes">25</span>:<span id="seconds">00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="timer-controls">
+                                    <button id="start-timer" class="btn-red"><i class="fas fa-play"></i> Start</button>
+                                    <button id="pause-timer" class="btn-red" disabled><i class="fas fa-pause"></i> Pause</button>
+                                    <button id="reset-timer" class="btn-red"><i class="fas fa-redo"></i> Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="todo" class="subtool">
+                            <h3><i class="fas fa-tasks"></i> To-Do List</h3>
+                            <div class="todo-list">
+                                <div class="todo-input">
+                                    <input type="text" id="todo-item" placeholder="Add a new task...">
+                                    <button id="add-todo" class="btn-red"><i class="fas fa-plus"></i> Add</button>
+                                </div>
+                                <div class="todo-items">
+                                    <ul id="todo-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="planner" class="subtool">
+                            <h3><i class="fas fa-calendar-alt"></i> Study Planner</h3>
+                            <div class="study-planner">
+                                <div class="weekly-planner">
+                                    <table class="planner-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="planner-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Zone -->
+            <section id="practice-zone" class="tool-section">
+                <div class="tool-header orange-theme">
+                    <h2><i class="fas fa-keyboard"></i> Practice Zone</h2>
+                    <p>Practice and improve your skills with interactive exercises</p>
+                </div>
+                
+                <div class="tool-container">
+                    <div class="tool-tabs">
+                        <button class="tool-tab active" data-subtool="typing-test">Typing Speed Test</button>
+                        <button class="tool-tab" data-subtool="mcq-practice">MCQ Practice</button>
+                    </div>
+                    
+                    <div class="tool-content">
+                        <div id="typing-test" class="subtool active">
+                            <h3><i class="fas fa-keyboard"></i> Typing Speed Test</h3>
+                            <div class="typing-test">
+                                <div class="typing-text">
+                                    <p id="typing-prompt">The quick brown fox jumps over the lazy dog. Practice typing this sentence to improve your speed and accuracy.</p>
+                                </div>
+                                <div class="typing-input">
+                                    <textarea id="typing-area" placeholder="Start typing here when the test begins..." disabled></textarea>
+                                </div>
+                                <div class="typing-controls">
+                                    <button id="start-typing-test" class="btn-orange"><i class="fas fa-play"></i> Start Test</button>
+                                    <button id="reset-typing-test" class="btn-orange"><i class="fas fa-redo"></i> Reset</button>
+                                    <button id="new-text" class="btn-orange"><i class="fas fa-sync"></i> New Text</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="mcq-practice" class="subtool">
+                            <h3><i class="fas fa-question-circle"></i> MCQ Practice</h3>
+                            <div class="mcq-practice">
+                                <div class="mcq-quiz" id="mcq-quiz">
+                                    <div class="question-container">
+                                        <p id="mcq-question">What is the capital of France?</p>
+                                    </div>
+                                    <div class="options-container">
+                                        <div class="option">
+                                            <input type="radio" name="mcq-option" id="option1" value="A">
+                                            <label for="option1" id="label-option1">Paris</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="radio" name="mcq-option" id="option2" value="B">
+                                            <label for="option2" id="label-option2">London</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="radio" name="mcq-option" id="option3" value="C">
+                                            <label for="option3" id="label-option3">Berlin</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="radio" name="mcq-option" id="option4" value="D">
+                                            <label for="option4" id="label-option4">Madrid</label>
+                                        </div>
+                                    </div>
+                                    <button id="submit-answer" class="btn-orange">Submit Answer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Utilities -->
+            <section id="utilities" class="tool-section">
+                <div class="tool-header teal-theme">
+                    <h2><i class="fas fa-tools"></i> Utilities</h2>
+                    <p>Helpful utilities for daily student needs</p>
+                </div>
+                
+                <div class="tool-container">
+                    <div class="tool-tabs">
+                        <button class="tool-tab active" data-subtool="pdf-merge">PDF Merge Tool</button>
+                        <button class="tool-tab" data-subtool="qr-generator">QR Code Generator</button>
+                        <button class="tool-tab" data-subtool="currency-converter">Currency Converter</button>
+                        <button class="tool-tab" data-subtool="link-shortener">Link Shortener</button>
+                    </div>
+                    
+                    <div class="tool-content">
+                        <div id="pdf-merge" class="subtool active">
+                            <h3><i class="fas fa-file-pdf"></i> PDF Merge Tool</h3>
+                            <div class="pdf-merge">
+                                <div class="pdf-upload">
+                                    <div class="upload-area" id="pdf-drop-zone">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Select PDF files to merge</p>
+                                        <input type="file" id="pdf-files" accept=".pdf" multiple>
+                                    </div>
+                                </div>
+                                <button id="merge-pdfs" class="btn-teal" disabled><i class="fas fa-compress"></i> Merge PDFs</button>
+                                <div id="pdf-result" style="display: none; margin-top: 20px; padding: 20px; background: var(--light-blue); border-radius: 10px;">
+                                    <h4>PDF Merge Status</h4>
+                                    <p>This is a demo. In a real application, PDFs would be merged using PDF-Lib library.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="qr-generator" class="subtool">
+                            <h3><i class="fas fa-qrcode"></i> QR Code Generator</h3>
+                            <div class="qr-generator">
+                                <div class="qr-input">
+                                    <textarea id="qr-text" placeholder="Enter text or URL...">https://studenthelps.com</textarea>
+                                    <button id="generate-qr" class="btn-teal"><i class="fas fa-qrcode"></i> Generate QR Code</button>
+                                </div>
+                                <div class="qr-output">
+                                    <div id="qr-code">
+                                        <p>QR Code will appear here...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="currency-converter" class="subtool">
+                            <h3><i class="fas fa-money-bill-wave"></i> Currency Converter</h3>
+                            <div class="currency-converter">
+                                <div class="converter-input">
+                                    <input type="number" id="amount" value="1">
+                                    <select id="from-currency">
+                                        <option value="USD">USD</option>
+                                        <option value="EUR">EUR</option>
+                                        <option value="INR" selected>INR</option>
+                                    </select>
+                                    <span>to</span>
+                                    <select id="to-currency">
+                                        <option value="USD" selected>USD</option>
+                                        <option value="EUR">EUR</option>
+                                        <option value="INR">INR</option>
+                                    </select>
+                                </div>
+                                <button id="convert-currency" class="btn-teal">Convert</button>
+                                <div id="conversion-result" style="margin-top: 20px; padding: 15px; background: var(--light-blue); border-radius: 10px;"></div>
+                            </div>
+                        </div>
+                        
+                        <div id="link-shortener" class="subtool">
+                            <h3><i class="fas fa-link"></i> Link Shortener</h3>
+                            <div class="link-shortener">
+                                <div class="link-input">
+                                    <input type="url" id="long-url" placeholder="Enter long URL...">
+                                    <button id="shorten-url" class="btn-teal">Shorten</button>
+                                </div>
+                                <div id="short-url-result" style="margin-top: 20px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Code -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize all tools
+            initNavigation();
+            initDashboard();
+            initStudyTools();
+            initCalculators();
+            initLanguageTools();
+            initFocusTools();
+            initPracticeZone();
+            initUtilities();
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification('Welcome to Student Hepls! All tools are ready to use.');
+            }, 1000);
+        });
+
+        // ============================================
+        // 1. NAVIGATION SYSTEM
+        // ============================================
+
+        function initNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const toolSections = document.querySelectorAll('.tool-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const toolId = this.getAttribute('data-tool');
+                    
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected tool section
+                    toolSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === toolId) {
+                            section.classList.add('active');
+                            updateRecentTools(toolId, getToolName(toolId));
+                        }
+                    });
+                    
+                    // Reset to first subtool
+                    const toolSection = document.getElementById(toolId);
+                    const firstSubTool = toolSection.querySelector('.tool-tab');
+                    if (firstSubTool) firstSubTool.click();
+                });
+            });
+            
+            // Category cards navigation
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const toolId = this.getAttribute('data-tool');
+                    const navItem = document.querySelector(`.nav-item[data-tool="${toolId}"]`);
+                    if (navItem) navItem.click();
+                });
+            });
+            
+            // Quick access buttons
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const toolId = this.getAttribute('data-tool');
+                    const subTool = this.getAttribute('data-subtool');
+                    
+                    const navItem = document.querySelector(`.nav-item[data-tool="${toolId}"]`);
+                    if (navItem) {
+                        navItem.click();
+                        setTimeout(() => {
+                            const subToolBtn = document.querySelector(`[data-subtool="${subTool}"]`);
+                            if (subToolBtn) subToolBtn.click();
+                        }, 100);
+                    }
+                });
+            });
+            
+            // Tool tabs switching
+            document.querySelectorAll('.tool-tabs').forEach(tabsContainer => {
+                const tabs = tabsContainer.querySelectorAll('.tool-tab');
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        const toolSection = this.closest('.tool-section');
+                        const subtoolId = this.getAttribute('data-subtool');
+                        
+                        // Update active tab
+                        tabs.forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Show corresponding subtool
+                        const subtools = toolSection.querySelectorAll('.subtool');
+                        subtools.forEach(subtool => {
+                            subtool.classList.remove('active');
+                            if (subtool.id === subtoolId) {
+                                subtool.classList.add('active');
+                                updateRecentTools(toolSection.id, getToolName(toolSection.id) + ' - ' + this.textContent);
+                            }
+                        });
+                    });
+                });
+            });
+        }
+
+        // ============================================
+        // 2. STUDY TOOLS
+        // ============================================
+
+        function initStudyTools() {
+            // Notes Manager
+            const saveNoteBtn = document.getElementById('save-note');
+            const clearNotesBtn = document.getElementById('clear-notes');
+            const noteTitle = document.getElementById('note-title');
+            const noteContent = document.getElementById('note-content');
+            const notesDisplay = document.getElementById('notes-display');
+            
+            saveNoteBtn.addEventListener('click', saveNote);
+            clearNotesBtn.addEventListener('click', clearNotes);
+            
+            function saveNote() {
+                const title = noteTitle.value.trim();
+                const content = noteContent.value.trim();
+                if (!title || !content) {
+                    alert('Please enter both title and content');
+                    return;
+                }
+                
+                let notes = JSON.parse(localStorage.getItem('studentHelps_notes')) || [];
+                notes.unshift({
+                    id: Date.now(),
+                    title: title,
+                    content: content,
+                    date: new Date().toLocaleString()
+                });
+                
+                if (notes.length > 20) notes = notes.slice(0, 20);
+                localStorage.setItem('studentHelps_notes', JSON.stringify(notes));
+                
+                noteTitle.value = '';
+                noteContent.value = '';
+                loadNotes();
+                showNotification('Note saved successfully!');
+            }
+            
+            function loadNotes() {
+                const notes = JSON.parse(localStorage.getItem('studentHelps_notes')) || [];
+                notesDisplay.innerHTML = '';
+                
+                if (notes.length === 0) {
+                    notesDisplay.innerHTML = '<p class="no-notes">No notes saved yet.</p>';
+                    return;
+                }
+                
+                notes.forEach(note => {
+                    const noteElement = document.createElement('div');
+                    noteElement.className = 'note-item';
+                    noteElement.innerHTML = `
+                        <div class="note-title">${note.title}</div>
+                        <div class="note-content">${note.content}</div>
+                        <div class="note-date">${note.date}</div>
+                        <button onclick="deleteNote(${note.id})" class="delete-note">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    notesDisplay.appendChild(noteElement);
+                });
+            }
+            
+            window.deleteNote = function(id) {
+                let notes = JSON.parse(localStorage.getItem('studentHelps_notes')) || [];
+                notes = notes.filter(note => note.id !== id);
+                localStorage.setItem('studentHelps_notes', JSON.stringify(notes));
+                loadNotes();
+                showNotification('Note deleted!');
+            };
+            
+            function clearNotes() {
+                if (confirm('Delete all notes?')) {
+                    localStorage.removeItem('studentHelps_notes');
+                    loadNotes();
+                    showNotification('All notes cleared!');
+                }
+            }
+            
+            // Revision Checklist
+            const addChecklistBtn = document.getElementById('add-checklist');
+            const checklistItemInput = document.getElementById('checklist-item');
+            const checklistList = document.getElementById('checklist-list');
+            
+            addChecklistBtn.addEventListener('click', addChecklistItem);
+            checklistItemInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addChecklistItem();
+            });
+            
+            function addChecklistItem() {
+                const text = checklistItemInput.value.trim();
+                if (!text) return;
+                
+                const items = JSON.parse(localStorage.getItem('studentHelps_checklist')) || [];
+                items.push({
+                    id: Date.now(),
+                    text: text,
+                    completed: false
+                });
+                
+                localStorage.setItem('studentHelps_checklist', JSON.stringify(items));
+                checklistItemInput.value = '';
+                loadChecklist();
+            }
+            
+            function loadChecklist() {
+                const items = JSON.parse(localStorage.getItem('studentHelps_checklist')) || [];
+                checklistList.innerHTML = '';
+                
+                items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <input type="checkbox" ${item.completed ? 'checked' : ''} 
+                               onchange="toggleChecklistItem(${item.id})">
+                        <span class="${item.completed ? 'completed' : ''}">${item.text}</span>
+                        <button onclick="removeChecklistItem(${item.id})" class="delete-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    checklistList.appendChild(li);
+                });
+            }
+            
+            window.toggleChecklistItem = function(id) {
+                let items = JSON.parse(localStorage.getItem('studentHelps_checklist')) || [];
+                items = items.map(item => {
+                    if (item.id === id) item.completed = !item.completed;
+                    return item;
+                });
+                localStorage.setItem('studentHelps_checklist', JSON.stringify(items));
+                loadChecklist();
+            };
+            
+            window.removeChecklistItem = function(id) {
+                let items = JSON.parse(localStorage.getItem('studentHelps_checklist')) || [];
+                items = items.filter(item => item.id !== id);
+                localStorage.setItem('studentHelps_checklist', JSON.stringify(items));
+                loadChecklist();
+            };
+            
+            // Load saved data
+            loadNotes();
+            loadChecklist();
+        }
+
+        // ============================================
+        // 3. CALCULATORS
+        // ============================================
+
+        function initCalculators() {
+            // Normal Calculator
+            const display = document.getElementById('calc-display');
+            const buttons = document.querySelectorAll('.calc-btn');
+            let currentInput = '0';
+            let previousInput = '';
+            let operation = null;
+            
+            function updateDisplay() {
+                display.value = currentInput;
+            }
+            
+            function reset() {
+                currentInput = '0';
+                previousInput = '';
+                operation = null;
+                updateDisplay();
+            }
+            
+            function appendNumber(number) {
+                if (currentInput === '0') {
+                    currentInput = number;
+                } else {
+                    currentInput += number;
+                }
+                updateDisplay();
+            }
+            
+            function chooseOperation(op) {
+                if (currentInput === '0') return;
+                operation = op;
+                previousInput = currentInput;
+                currentInput = '0';
+            }
+            
+            function calculate() {
+                let computation;
+                const prev = parseFloat(previousInput);
+                const current = parseFloat(currentInput);
+                
+                if (isNaN(prev) || isNaN(current)) return;
+                
+                switch (operation) {
+                    case '+': computation = prev + current; break;
+                    case '-': computation = prev - current; break;
+                    case '*': computation = prev * current; break;
+                    case '/': computation = prev / current; break;
+                    case '%': computation = prev % current; break;
+                    default: return;
+                }
+                
+                currentInput = computation.toString();
+                operation = null;
+                previousInput = '';
+                updateDisplay();
+            }
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    
+                    if (value === 'C') {
+                        reset();
+                        return;
+                    }
+                    
+                    if (value === 'CE') {
+                        currentInput = '0';
+                        updateDisplay();
+                        return;
+                    }
+                    
+                    if (value === '=') {
+                        calculate();
+                        return;
+                    }
+                    
+                    if (['+', '-', '*', '/', '%'].includes(value)) {
+                        chooseOperation(value);
+                        return;
+                    }
+                    
+                    if (value === '.') {
+                        if (!currentInput.includes('.')) {
+                            currentInput += '.';
+                            updateDisplay();
+                        }
+                        return;
+                    }
+                    
+                    appendNumber(value);
+                });
+            });
+            
+            updateDisplay();
+            
+            // Percentage Calculator
+            document.getElementById('calc-percentage').addEventListener('click', function() {
+                const percent = parseFloat(document.getElementById('percent-of').value);
+                const number = parseFloat(document.getElementById('percent-number').value);
+                
+                if (isNaN(percent) || isNaN(number)) {
+                    alert('Please enter valid numbers');
+                    return;
+                }
+                
+                const result = (percent / 100) * number;
+                document.getElementById('percentage-result').innerHTML = 
+                    `<strong>${percent}% of ${number} = ${result.toFixed(2)}</strong>`;
+            });
+            
+            document.getElementById('calc-percent-diff').addEventListener('click', function() {
+                const value1 = parseFloat(document.getElementById('value1').value);
+                const value2 = parseFloat(document.getElementById('value2').value);
+                
+                if (isNaN(value1) || isNaN(value2) || value2 === 0) {
+                    alert('Please enter valid numbers');
+                    return;
+                }
+                
+                const result = ((value1 / value2) * 100).toFixed(2);
+                document.getElementById('percent-diff-result').innerHTML = 
+                    `<strong>${value1} is ${result}% of ${value2}</strong>`;
+            });
+            
+            // GPA Calculator
+            let subjects = [];
+            
+            document.getElementById('add-subject').addEventListener('click', function() {
+                const name = document.getElementById('subject-name').value.trim();
+                const credits = parseFloat(document.getElementById('credit-hours').value);
+                const grade = parseFloat(document.getElementById('grade-select').value);
+                
+                if (!name || isNaN(credits) || credits <= 0) {
+                    alert('Please enter valid subject details');
+                    return;
+                }
+                
+                subjects.push({ name, credits, grade });
+                updateSubjectsTable();
+                
+                document.getElementById('subject-name').value = '';
+                document.getElementById('credit-hours').value = '';
+            });
+            
+            document.getElementById('calculate-gpa').addEventListener('click', function() {
+                if (subjects.length === 0) {
+                    alert('Please add at least one subject');
+                    return;
+                }
+                
+                let totalCredits = 0;
+                let totalPoints = 0;
+                
+                subjects.forEach(subject => {
+                    totalCredits += subject.credits;
+                    totalPoints += subject.credits * subject.grade;
+                });
+                
+                const gpa = totalPoints / totalCredits;
+                document.getElementById('gpa-value').textContent = gpa.toFixed(2);
+                document.getElementById('total-credits').textContent = totalCredits;
+            });
+            
+            window.removeSubject = function(index) {
+                subjects.splice(index, 1);
+                updateSubjectsTable();
+            };
+            
+            function updateSubjectsTable() {
+                const tbody = document.getElementById('subjects-tbody');
+                tbody.innerHTML = '';
+                
+                subjects.forEach((subject, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${subject.name}</td>
+                        <td>${subject.credits}</td>
+                        <td>${subject.grade.toFixed(1)}</td>
+                        <td>
+                            <button onclick="removeSubject(${index})" class="delete-btn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Unit Converter
+            document.getElementById('convert-units').addEventListener('click', convertUnits);
+            document.getElementById('swap-units').addEventListener('click', function() {
+                const from = document.getElementById('unit-from');
+                const to = document.getElementById('unit-to');
+                const temp = from.value;
+                from.value = to.value;
+                to.value = temp;
+                convertUnits();
+            });
+            
+            function convertUnits() {
+                const value = parseFloat(document.getElementById('unit-value').value);
+                const from = document.getElementById('unit-from').value;
+                const to = document.getElementById('unit-to').value;
+                
+                if (isNaN(value)) {
+                    document.getElementById('unit-result').value = '';
+                    return;
+                }
+                
+                const conversionRates = {
+                    meter: 1,
+                    kilometer: 1000,
+                    centimeter: 0.01,
+                    mile: 1609.34,
+                    feet: 0.3048
+                };
+                
+                const valueInMeters = value * conversionRates[from];
+                const result = valueInMeters / conversionRates[to];
+                document.getElementById('unit-result').value = result.toFixed(4);
+            }
+            
+            convertUnits(); // Initial conversion
+        }
+
+        // ============================================
+        // 4. LANGUAGE TOOLS
+        // ============================================
+
+        function initLanguageTools() {
+            // Translator
+            document.getElementById('translate-btn').addEventListener('click', function() {
+                const text = document.getElementById('text-to-translate').value;
+                const from = document.getElementById('from-lang').value;
+                const to = document.getElementById('to-lang').value;
+                
+                if (!text.trim()) {
+                    alert('Please enter text to translate');
+                    return;
+                }
+                
+                // Mock translation
+                const translations = {
+                    'en-es': 'Hola, ¿cómo estás?',
+                    'es-en': 'Hello, how are you?',
+                    'en-fr': 'Bonjour, comment allez-vous?',
+                    'fr-en': 'Hello, how are you?',
+                    'en-de': 'Hallo, wie geht es dir?',
+                    'de-en': 'Hello, how are you?',
+                    'en-hi': 'नमस्ते, आप कैसे हैं?',
+                    'hi-en': 'Hello, how are you?'
+                };
+                
+                const key = `${from}-${to}`;
+                const result = translations[key] || 'Translation not available for this language pair';
+                document.getElementById('translated-text').value = result;
+            });
+            
+            document.getElementById('swap-languages').addEventListener('click', function() {
+                const from = document.getElementById('from-lang');
+                const to = document.getElementById('to-lang');
+                const temp = from.value;
+                from.value = to.value;
+                to.value = temp;
+                
+                // Also swap texts
+                const textInput = document.getElementById('text-to-translate');
+                const translatedText = document.getElementById('translated-text');
+                const tempText = textInput.value;
+                textInput.value = translatedText.value;
+                translatedText.value = tempText;
+            });
+            
+            // Speech to Text
+            const startBtn = document.getElementById('start-recording');
+            const stopBtn = document.getElementById('stop-recording');
+            const speechText = document.getElementById('speech-text');
+            let recognition;
+            
+            if ('webkitSpeechRecognition' in window) {
+                recognition = new webkitSpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = function() {
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    showNotification('Recording started... Speak now!');
+                };
+                
+                recognition.onresult = function(event) {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    speechText.value = transcript;
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    showNotification('Error: ' + event.error, 'error');
+                };
+                
+                recognition.onend = function() {
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                    showNotification('Recording stopped');
+                };
+                
+                startBtn.addEventListener('click', function() {
+                    recognition.start();
+                });
+                
+                stopBtn.addEventListener('click', function() {
+                    recognition.stop();
+                });
+            } else {
+                startBtn.disabled = true;
+                startBtn.textContent = 'Speech recognition not supported';
+                showNotification('Speech recognition not supported in this browser', 'error');
+            }
+            
+            document.getElementById('copy-speech').addEventListener('click', function() {
+                speechText.select();
+                document.execCommand('copy');
+                showNotification('Text copied to clipboard!');
+            });
+            
+            document.getElementById('clear-speech').addEventListener('click', function() {
+                speechText.value = '';
+            });
+            
+            // Text to Speech
+            const speakBtn = document.getElementById('speak-btn');
+            const stopTTSBtn = document.getElementById('stop-tts');
+            const ttsText = document.getElementById('tts-text');
+            const rateSlider = document.getElementById('rate-slider');
+            const rateValue = document.getElementById('rate-value');
+            
+            if ('speechSynthesis' in window) {
+                speakBtn.addEventListener('click', function() {
+                    const text = ttsText.value.trim();
+                    if (!text) {
+                        alert('Please enter text to speak');
+                        return;
+                    }
+                    
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.rate = parseFloat(rateSlider.value);
+                    
+                    // Get selected voice
+                    const voiceSelect = document.getElementById('voice-select');
+                    const voices = speechSynthesis.getVoices();
+                    if (voiceSelect.value && voices.length > 0) {
+                        utterance.voice = voices[voiceSelect.value];
+                    }
+                    
+                    speechSynthesis.speak(utterance);
+                    showNotification('Speaking...');
+                });
+                
+                stopTTSBtn.addEventListener('click', function() {
+                    speechSynthesis.cancel();
+                    showNotification('Speech stopped');
+                });
+                
+                // Load voices
+                function loadVoices() {
+                    const voices = speechSynthesis.getVoices();
+                    const voiceSelect = document.getElementById('voice-select');
+                    voiceSelect.innerHTML = '';
+                    
+                    voices.forEach((voice, index) => {
+                        const option = document.createElement('option');
+                        option.value = index;
+                        option.textContent = `${voice.name} (${voice.lang})`;
+                        voiceSelect.appendChild(option);
+                    });
+                }
+                
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = loadVoices;
+                }
+                loadVoices();
+            } else {
+                speakBtn.disabled = true;
+                speakBtn.textContent = 'Text-to-speech not supported';
+            }
+            
+            rateSlider.addEventListener('input', function() {
+                rateValue.textContent = this.value;
+            });
+            
+            // Grammar Helper
+            document.getElementById('check-grammar').addEventListener('click', function() {
+                const text = document.getElementById('grammar-text').value;
+                const suggestionsDiv = document.getElementById('grammar-suggestions');
+                
+                if (!text.trim()) {
+                    suggestionsDiv.innerHTML = '<p>Please enter text to check</p>';
+                    return;
+                }
+                
+                // Simple grammar checking
+                const issues = [];
+                
+                // Check for common errors
+                if (text.match(/\b(he|she|it) (go|do|have)\b/gi)) {
+                    issues.push('Use "goes", "does", or "has" with he/she/it');
+                }
+                
+                if (text.match(/\b(they|we|you) (is|was)\b/gi)) {
+                    issues.push('Use "are" or "were" with they/we/you');
+                }
+                
+                if (text.match(/\bdon't like\b/gi)) {
+                    issues.push('Use "doesn\'t" with he/she/it');
+                }
+                
+                if (text.match(/\byour\b(?=.*\b(?:is|are)\b)/gi)) {
+                    issues.push('Check if you meant "you\'re" (you are)');
+                }
+                
+                if (issues.length === 0) {
+                    suggestionsDiv.innerHTML = '<p class="success">No grammar issues found! Great job!</p>';
+                } else {
+                    suggestionsDiv.innerHTML = '<h5>Suggestions:</h5>' + 
+                        issues.map(issue => `<p>• ${issue}</p>`).join('');
+                }
+            });
+        }
+
+        // ============================================
+        // 5. FOCUS TOOLS
+        // ============================================
+
+        function initFocusTools() {
+            // Pomodoro Timer
+            const startBtn = document.getElementById('start-timer');
+            const pauseBtn = document.getElementById('pause-timer');
+            const resetBtn = document.getElementById('reset-timer');
+            const minutesSpan = document.getElementById('minutes');
+            const secondsSpan = document.getElementById('seconds');
+            
+            let timer;
+            let isRunning = false;
+            let timeLeft = 25 * 60; // 25 minutes in seconds
+            
+            function updateDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                minutesSpan.textContent = minutes.toString().padStart(2, '0');
+                secondsSpan.textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            function startTimer() {
+                if (isRunning) return;
+                isRunning = true;
+                startBtn.disabled = true;
+                pauseBtn.disabled = false;
+                
+                timer = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        isRunning = false;
+                        startBtn.disabled = false;
+                        pauseBtn.disabled = true;
+                        alert('Pomodoro session complete! Take a break!');
+                    }
+                }, 1000);
+            }
+            
+            function pauseTimer() {
+                if (!isRunning) return;
+                clearInterval(timer);
+                isRunning = false;
+                startBtn.disabled = false;
+                pauseBtn.disabled = true;
+            }
+            
+            function resetTimer() {
+                clearInterval(timer);
+                isRunning = false;
+                timeLeft = 25 * 60;
+                updateDisplay();
+                startBtn.disabled = false;
+                pauseBtn.disabled = true;
+            }
+            
+            startBtn.addEventListener('click', startTimer);
+            pauseBtn.addEventListener('click', pauseTimer);
+            resetBtn.addEventListener('click', resetTimer);
+            
+            updateDisplay();
+            
+            // To-Do List
+            const addTodoBtn = document.getElementById('add-todo');
+            const todoInput = document.getElementById('todo-item');
+            const todoList = document.getElementById('todo-list');
+            let todos = [];
+            
+            function loadTodos() {
+                const saved = localStorage.getItem('studentHelps_todos');
+                if (saved) {
+                    todos = JSON.parse(saved);
+                    renderTodos();
+                }
+            }
+            
+            function saveTodos() {
+                localStorage.setItem('studentHelps_todos', JSON.stringify(todos));
+            }
+            
+            function renderTodos() {
+                todoList.innerHTML = '';
+                todos.forEach((todo, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'todo-item';
+                    if (todo.completed) li.classList.add('completed');
+                    
+                    li.innerHTML = `
+                        <input type="checkbox" ${todo.completed ? 'checked' : ''} 
+                               onchange="toggleTodo(${index})">
+                        <span class="todo-text">${todo.text}</span>
+                        <button onclick="deleteTodo(${index})" class="delete-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    todoList.appendChild(li);
+                });
+            }
+            
+            window.toggleTodo = function(index) {
+                todos[index].completed = !todos[index].completed;
+                saveTodos();
+                renderTodos();
+            };
+            
+            window.deleteTodo = function(index) {
+                todos.splice(index, 1);
+                saveTodos();
+                renderTodos();
+            };
+            
+            addTodoBtn.addEventListener('click', function() {
+                const text = todoInput.value.trim();
+                if (!text) return;
+                
+                todos.push({
+                    text: text,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                });
+                
+                todoInput.value = '';
+                saveTodos();
+                renderTodos();
+                showNotification('Task added!');
+            });
+            
+            todoInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTodoBtn.click();
+            });
+            
+            loadTodos();
+            
+            // Study Planner
+            const plannerBody = document.getElementById('planner-body');
+            
+            function generatePlanner() {
+                plannerBody.innerHTML = '';
+                
+                // Time slots (9 AM to 5 PM)
+                for (let hour = 9; hour <= 17; hour++) {
+                    const row = document.createElement('tr');
+                    const timeCell = document.createElement('td');
+                    timeCell.textContent = `${hour}:00`;
+                    row.appendChild(timeCell);
+                    
+                    // Day cells (Monday to Friday)
+                    for (let day = 1; day <= 5; day++) {
+                        const cell = document.createElement('td');
+                        cell.contentEditable = true;
+                        cell.className = 'planner-cell';
+                        cell.placeholder = 'Add task...';
+                        row.appendChild(cell);
+                    }
+                    
+                    plannerBody.appendChild(row);
+                }
+            }
+            
+            generatePlanner();
+        }
+
+        // ============================================
+        // 6. PRACTICE ZONE
+        // ============================================
+
+        function initPracticeZone() {
+            // Typing Test
+            const startBtn = document.getElementById('start-typing-test');
+            const resetBtn = document.getElementById('reset-typing-test');
+            const newTextBtn = document.getElementById('new-text');
+            const typingArea = document.getElementById('typing-area');
+            const promptText = document.getElementById('typing-prompt');
+            
+            let testActive = false;
+            let startTime;
+            let timer;
+            let timeLeft = 60;
+            
+            const sampleTexts = [
+                "The quick brown fox jumps over the lazy dog. Practice typing this sentence to improve your speed.",
+                "Programming requires logical thinking and problem-solving skills. Practice makes perfect.",
+                "Education is the most powerful weapon which you can use to change the world.",
+                "Consistent practice leads to improvement in any skill, including typing speed.",
+                "Technology has transformed education, making learning more accessible for students worldwide."
+            ];
+            
+            function newText() {
+                const randomIndex = Math.floor(Math.random() * sampleTexts.length);
+                promptText.textContent = sampleTexts[randomIndex];
+            }
+            
+            function startTest() {
+                testActive = true;
+                typingArea.disabled = false;
+                typingArea.focus();
+                typingArea.value = '';
+                startTime = Date.now();
+                timeLeft = 60;
+                
+                startBtn.disabled = true;
+                resetBtn.disabled = false;
+                
+                // Start timer
+                timer = setInterval(() => {
+                    timeLeft--;
+                    if (timeLeft <= 0) {
+                        finishTest();
+                    }
+                }, 1000);
+            }
+            
+            function finishTest() {
+                clearInterval(timer);
+                testActive = false;
+                typingArea.disabled = true;
+                
+                const typedText = typingArea.value;
+                const originalText = promptText.textContent;
+                const timeTaken = (Date.now() - startTime) / 1000;
+                
+                // Calculate accuracy
+                let correctChars = 0;
+                for (let i = 0; i < typedText.length && i < originalText.length; i++) {
+                    if (typedText[i] === originalText[i]) {
+                        correctChars++;
+                    }
+                }
+                
+                const accuracy = typedText.length > 0 ? 
+                    Math.round((correctChars / typedText.length) * 100) : 0;
+                
+                const words = typedText.split(' ').length;
+                const wpm = Math.round((words / timeTaken) * 60);
+                
+                alert(`Test Complete!\nWPM: ${wpm}\nAccuracy: ${accuracy}%\nTime: ${timeTaken.toFixed(1)} seconds`);
+                startBtn.disabled = false;
+            }
+            
+            function resetTest() {
+                clearInterval(timer);
+                testActive = false;
+                typingArea.disabled = true;
+                typingArea.value = '';
+                
+                startBtn.disabled = false;
+                resetBtn.disabled = true;
+            }
+            
+            startBtn.addEventListener('click', startTest);
+            resetBtn.addEventListener('click', resetTest);
+            newTextBtn.addEventListener('click', newText);
+            
+            typingArea.addEventListener('input', function() {
+                if (!testActive) return;
+                
+                const typed = this.value;
+                const prompt = promptText.textContent;
+                
+                if (typed === prompt) {
+                    finishTest();
+                }
+            });
+            
+            newText();
+            typingArea.disabled = true;
+            resetBtn.disabled = true;
+            
+            // MCQ Practice
+            document.getElementById('submit-answer').addEventListener('click', function() {
+                const selected = document.querySelector('input[name="mcq-option"]:checked');
+                if (!selected) {
+                    alert('Please select an answer');
+                    return;
+                }
+                
+                if (selected.value === 'A') {
+                    showNotification('Correct! Paris is the capital of France.');
+                } else {
+                    showNotification('Incorrect. The correct answer is Paris (A).', 'error');
+                }
+                
+                // Clear selection
+                document.querySelectorAll('input[name="mcq-option"]').forEach(input => {
+                    input.checked = false;
+                });
+            });
+            
+            // More MCQ questions
+            const questions = [
+                {
+                    question: "What is 2 + 2?",
+                    options: ["3", "4", "5", "6"],
+                    correct: "B"
+                },
+                {
+                    question: "Which planet is known as the Red Planet?",
+                    options: ["Earth", "Mars", "Jupiter", "Venus"],
+                    correct: "B"
+                },
+                {
+                    question: "What is the chemical symbol for water?",
+                    options: ["H2O", "CO2", "O2", "NaCl"],
+                    correct: "A"
+                }
+            ];
+            
+            let currentQuestion = 0;
+            
+            window.nextQuestion = function() {
+                currentQuestion = (currentQuestion + 1) % questions.length;
+                loadQuestion();
+            };
+            
+            window.prevQuestion = function() {
+                currentQuestion = (currentQuestion - 1 + questions.length) % questions.length;
+                loadQuestion();
+            };
+            
+            function loadQuestion() {
+                const q = questions[currentQuestion];
+                document.getElementById('mcq-question').textContent = q.question;
+                document.getElementById('label-option1').textContent = q.options[0];
+                document.getElementById('label-option2').textContent = q.options[1];
+                document.getElementById('label-option3').textContent = q.options[2];
+                document.getElementById('label-option4').textContent = q.options[3];
+            }
+            
+            // Load first question
+            loadQuestion();
+        }
+
+        // ============================================
+        // 7. UTILITIES
+        // ============================================
+
+        function initUtilities() {
+            // PDF Merge Tool
+            const pdfInput = document.getElementById('pdf-files');
+            const mergeBtn = document.getElementById('merge-pdfs');
+            const pdfResult = document.getElementById('pdf-result');
+            
+            pdfInput.addEventListener('change', function() {
+                if (this.files.length >= 2) {
+                    mergeBtn.disabled = false;
+                    showNotification(`${this.files.length} PDF files selected`);
+                } else {
+                    mergeBtn.disabled = true;
+                }
+            });
+            
+            mergeBtn.addEventListener('click', function() {
+                if (pdfInput.files.length < 2) {
+                    alert('Please select at least 2 PDF files');
+                    return;
+                }
+                
+                pdfResult.style.display = 'block';
+                showNotification('PDF merging would be done with PDF-Lib library. This is a demo.');
+                
+                // In a real implementation, you would use:
+                // PDFLib.PDFDocument.create()
+                // PDFLib.PDFDocument.load()
+                // mergedPdf.copyPages()
+                // mergedPdf.addPage()
+                // mergedPdf.save()
+            });
+            
+            // QR Code Generator (using simple text representation)
+            document.getElementById('generate-qr').addEventListener('click', function() {
+                const text = document.getElementById('qr-text').value.trim();
+                const qrDiv = document.getElementById('qr-code');
+                
+                if (!text) {
+                    alert('Please enter text or URL');
+                    return;
+                }
+                
+                // Create a simple text-based QR code representation
+                qrDiv.innerHTML = `
+                    <div style="background: white; padding: 20px; border-radius: 10px; display: inline-block;">
+                        <div style="font-family: monospace; font-size: 12px; letter-spacing: 3px; line-height: 12px;">
+                            ██████████████<br>
+                            █░░░░░░░░░░░█<br>
+                            █░█████████░█<br>
+                            █░█░░░░░░░█░█<br>
+                            █░█░█████░█░█<br>
+                            █░█░█░░░█░█░█<br>
+                            █░█░█████░█░█<br>
+                            █░█░░░░░░░█░█<br>
+                            █░█████████░█<br>
+                            █░░░░░░░░░░░█<br>
+                            ██████████████
+                        </div>
+                        <p style="margin-top: 10px; font-size: 12px;">Text: ${text.substring(0, 30)}...</p>
+                        <p style="font-size: 10px; color: #666;">(Demo QR Code - Would generate real QR with library)</p>
+                    </div>
+                `;
+                
+                showNotification('QR Code generated!');
+            });
+            
+            // Generate initial QR code
+            setTimeout(() => {
+                document.getElementById('generate-qr').click();
+            }, 500);
+            
+            // Currency Converter
+            document.getElementById('convert-currency').addEventListener('click', function() {
+                const amount = parseFloat(document.getElementById('amount').value);
+                const from = document.getElementById('from-currency').value;
+                const to = document.getElementById('to-currency').value;
+                
+                if (isNaN(amount) || amount <= 0) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+                
+                // Mock exchange rates
+                const rates = {
+                    USD: { INR: 83.5, EUR: 0.92, USD: 1 },
+                    EUR: { USD: 1.09, INR: 90.8, EUR: 1 },
+                    INR: { USD: 0.012, EUR: 0.011, INR: 1 }
+                };
+                
+                if (rates[from] && rates[from][to]) {
+                    const result = amount * rates[from][to];
+                    document.getElementById('conversion-result').innerHTML = 
+                        `<h4>${amount} ${from} = ${result.toFixed(2)} ${to}</h4>
+                         <p>Exchange rate: 1 ${from} = ${rates[from][to].toFixed(4)} ${to}</p>`;
+                } else {
+                    document.getElementById('conversion-result').innerHTML = 
+                        '<p>Conversion rate not available</p>';
+                }
+            });
+            
+            // Convert on page load
+            setTimeout(() => {
+                document.getElementById('convert-currency').click();
+            }, 500);
+            
+            // Link Shortener
+            document.getElementById('shorten-url').addEventListener('click', function() {
+                const longUrl = document.getElementById('long-url').value.trim();
+                
+                if (!longUrl) {
+                    alert('Please enter a URL');
+                    return;
+                }
+                
+                if (!isValidUrl(longUrl)) {
+                    alert('Please enter a valid URL (include http:// or https://)');
+                    return;
+                }
+                
+                // Generate short code
+                const shortCode = generateShortCode();
+                const shortUrl = `https://sh.st/${shortCode}`;
+                
+                document.getElementById('short-url-result').innerHTML = `
+                    <div style="background: var(--light-blue); padding: 15px; border-radius: 10px;">
+                        <h4>Shortened URL:</h4>
+                        <input type="text" value="${shortUrl}" readonly 
+                               style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid var(--theme-teal); border-radius: 5px;">
+                        <button onclick="copyToClipboard('${shortUrl}')" class="btn-teal">
+                            <i class="fas fa-copy"></i> Copy URL
+                        </button>
+                        <button onclick="generateQRForURL('${shortUrl}')" class="btn-teal" style="margin-left: 10px;">
+                            <i class="fas fa-qrcode"></i> QR Code
+                        </button>
+                    </div>
+                `;
+                
+                showNotification('URL shortened successfully!');
+            });
+            
+            function generateShortCode() {
+                const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let code = '';
+                for (let i = 0; i < 6; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return code;
+            }
+            
+            function isValidUrl(string) {
+                try {
+                    new URL(string);
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+            
+            window.copyToClipboard = function(text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification('URL copied to clipboard!');
+                }).catch(() => {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showNotification('URL copied to clipboard!');
+                });
+            };
+            
+            window.generateQRForURL = function(url) {
+                document.getElementById('qr-text').value = url;
+                document.getElementById('generate-qr').click();
+                
+                // Switch to QR generator tab
+                const qrTab = document.querySelector('[data-subtool="qr-generator"]');
+                if (qrTab) qrTab.click();
+            };
+        }
+
+        // ============================================
+        // 8. HELPER FUNCTIONS
+        // ============================================
+
+        function initDashboard() {
+            // Dashboard doesn't need special initialization
+        }
+
+        function updateRecentTools(toolId, toolName) {
+            let recentTools = JSON.parse(localStorage.getItem('studentHelps_recentTools')) || [];
+            
+            // Remove if already exists
+            recentTools = recentTools.filter(tool => tool.id !== toolId);
+            
+            // Add to beginning
+            recentTools.unshift({
+                id: toolId,
+                name: toolName,
+                timestamp: Date.now()
+            });
+            
+            // Keep only last 5
+            if (recentTools.length > 5) {
+                recentTools = recentTools.slice(0, 5);
+            }
+            
+            localStorage.setItem('studentHelps_recentTools', JSON.stringify(recentTools));
+            displayRecentTools(recentTools);
+        }
+
+        function displayRecentTools(recentTools) {
+            const container = document.getElementById('recent-tools-list');
+            container.innerHTML = '';
+            
+            recentTools.forEach(tool => {
+                const div = document.createElement('div');
+                div.className = 'recent-tool';
+                div.textContent = tool.name;
+                div.addEventListener('click', function() {
+                    const navItem = document.querySelector(`.nav-item[data-tool="${tool.id}"]`);
+                    if (navItem) navItem.click();
+                });
+                container.appendChild(div);
+            });
+        }
+
+        function getToolName(toolId) {
+            const toolNames = {
+                'dashboard': 'Dashboard',
+                'study-tools': 'Study Tools',
+                'calculators': 'Calculators',
+                'language-tools': 'Language Tools',
+                'focus-tools': 'Focus & Productivity',
+                'practice-zone': 'Practice Zone',
+                'utilities': 'Utilities'
+            };
+            return toolNames[toolId] || toolId;
+        }
+
+        function showNotification(message, type = 'success') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Initial display of recent tools
+        setTimeout(() => {
+            const recentTools = JSON.parse(localStorage.getItem('studentHelps_recentTools')) || [{
+                id: 'dashboard',
+                name: 'Dashboard',
+                timestamp: Date.now()
+            }];
+            displayRecentTools(recentTools);
+        }, 100);
+
+        // Make functions available globally
+        window.showNotification = showNotification;
+        window.updateRecentTools = updateRecentTools;
+    </script>
+</body>
+</html>
